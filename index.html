@@ -1,3 +1,3292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Saima's Multi-Store Hub — Kitchen • Mobile Accessories • Online Mart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crimson-dark: #4b070e;
+      --crimson-mid: #7a0c18;
+      --accent-orange: #f85606;
+      --obsidian: #080506;
+      --obsidian-card: #13090c;
+      --obsidian-elevated: #1c0d12;
+      --gold-1: #bf953f;
+      --gold-2: #fcf6ba;
+      --gold-3: #b38728;
+      --gold-4: #fbf5b7;
+      --gold-5: #aa771c;
+      --gold-grad: linear-gradient(135deg, #bf953f 0%, #fcf6ba 35%, #b38728 65%, #fbf5b7 85%, #aa771c 100%);
+      --fire-grad: linear-gradient(90deg, #ff3d00, #f85606, #fcf6ba, #ff9100, #ff3d00);
+      --gold-border: rgba(252, 246, 186, 0.35);
+      --text-main: #fffaf5;
+      --text-muted: #c9b5b2;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--obsidian);
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(248, 86, 6, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(191, 149, 63, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 85%, rgba(252, 246, 186, 0.08) 0%, transparent 50%);
+      color: var(--text-main);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Floating Fire Embers Background Layer */
+    .fire-embers-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    .ember-spark {
+      position: absolute;
+      bottom: -16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fffbe0 0%, #fcf6ba 35%, #f85606 75%, transparent 100%);
+      box-shadow: 0 0 12px rgba(248, 86, 6, 0.9), 0 0 22px rgba(252, 246, 186, 0.65);
+      animation: riseEmber linear infinite;
+      opacity: 0;
+    }
+    @keyframes riseEmber {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.6);
+        opacity: 0;
+      }
+      15% { opacity: 0.95; }
+      50% { transform: translateY(-48vh) translateX(18px) scale(1.1); opacity: 0.85; }
+      85% { opacity: 0.45; }
+      100% {
+        transform: translateY(-102vh) translateX(-14px) scale(0.35);
+        opacity: 0;
+      }
+    }
+
+    /* Pointer Click Ripple Animation */
+    .ripple-dot {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%) scale(0);
+      background: radial-gradient(circle, rgba(252, 246, 186, 0.92) 0%, rgba(248, 86, 6, 0.65) 55%, transparent 75%);
+      box-shadow: 0 0 20px rgba(248, 86, 6, 0.8), 0 0 28px rgba(252, 246, 186, 0.65);
+      animation: rippleOut 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      z-index: 99999;
+    }
+    @keyframes rippleOut {
+      to {
+        transform: translate(-50%, -50%) scale(3.8);
+        opacity: 0;
+      }
+    }
+
+    /* Shining Fire Gold Text */
+    .gold-text {
+      background: linear-gradient(90deg, #bf953f 0%, #fcf6ba 22%, #ff9100 45%, #fcf6ba 68%, #f85606 85%, #bf953f 100%);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShineText 3.4s linear infinite;
+      filter: drop-shadow(0 0 10px rgba(248, 86, 6, 0.28));
+    }
+    @keyframes goldShineText {
+      to { background-position: 250% center; }
+    }
+
+    @keyframes fireGlowPulse {
+      0%, 100% {
+        box-shadow: 0 0 14px rgba(248, 86, 6, 0.35), 0 0 26px rgba(252, 246, 186, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 24px rgba(248, 86, 6, 0.65), 0 0 38px rgba(252, 246, 186, 0.45);
+      }
+    }
+
+    /* Top Marquee Announcement Bar */
+    .top-marquee {
+      background: linear-gradient(90deg, #1b0306, #5c0912, #2b060a, #5c0912, #1b0306);
+      border-bottom: 1.5px solid rgba(252, 246, 186, 0.45);
+      padding: 7px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcf6ba;
+      position: relative;
+      z-index: 1001;
+      box-shadow: 0 2px 16px rgba(248, 86, 6, 0.28);
+    }
+    .marquee-track {
+      display: inline-block;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track span {
+      margin: 0 26px;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* HEADER */
+    header.main-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, rgba(48, 5, 11, 0.97) 0%, rgba(82, 10, 18, 0.97) 55%, rgba(18, 7, 10, 0.98) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), 0 2px 20px rgba(248, 86, 6, 0.25);
+    }
+
+    header.main-header::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(115deg, transparent 0%, rgba(248, 86, 6, 0.14) 40%, rgba(252, 246, 186, 0.34) 50%, rgba(248, 86, 6, 0.14) 60%, transparent 100%);
+      transform: skewX(-25deg);
+      animation: headerBeam 4.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes headerBeam {
+      0% { left: -120%; }
+      55%, 100% { left: 160%; }
+    }
+
+    header.main-header::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 3.5px;
+      background: var(--fire-grad);
+      background-size: 300% 100%;
+      animation: borderFlow 2.8s linear infinite;
+      box-shadow: 0 0 16px rgba(248, 86, 6, 0.85), 0 0 24px rgba(252, 246, 186, 0.7);
+    }
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 300% 50%; }
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .brand-logo-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #9e1020 0%, #3b040a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fcf6ba;
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 21px;
+      border: 2px solid #fcf6ba;
+      animation: fireGlowPulse 2.8s ease-in-out infinite;
+    }
+    .brand-title h1 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      line-height: 1.1;
+    }
+    .brand-title span {
+      display: block;
+      font-size: 10px;
+      color: #fcf6ba;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      flex: 1;
+      max-width: 580px;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(252, 246, 186, 0.38);
+      border-radius: 10px;
+      padding: 3px;
+      transition: all 0.3s ease;
+    }
+    .search-wrapper:focus-within {
+      border-color: #fcf6ba;
+      box-shadow: 0 0 20px rgba(248, 86, 6, 0.45), 0 0 14px rgba(252, 246, 186, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .search-wrapper input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 14px;
+    }
+    .search-wrapper input::placeholder {
+      color: #cbb7b3;
+    }
+    .search-btn {
+      background: var(--gold-grad);
+      border: none;
+      color: #140507;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.2s, box-shadow 0.25s;
+      box-shadow: 0 0 14px rgba(248, 86, 6, 0.35);
+    }
+    .search-btn:hover {
+      box-shadow: 0 0 22px rgba(248, 86, 6, 0.7), 0 0 14px rgba(252, 246, 186, 0.65);
+    }
+    .search-btn:active { transform: scale(0.96); }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .icon-pill-btn {
+      position: relative;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(252, 246, 186, 0.35);
+      color: #fcf6ba;
+      padding: 9px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      overflow: hidden;
+    }
+    .icon-pill-btn:hover {
+      background: rgba(248, 86, 6, 0.18);
+      border-color: #fcf6ba;
+      box-shadow: 0 0 18px rgba(248, 86, 6, 0.5), 0 0 12px rgba(252, 246, 186, 0.4);
+      transform: translateY(-1px);
+    }
+    .cart-badge {
+      background: linear-gradient(135deg, #ff3d00, #f85606);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      min-width: 20px;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(248, 86, 6, 0.9);
+      animation: fireGlowPulse 2.4s ease-in-out infinite;
+    }
+
+    /* Multi-Page Store Switcher Bar */
+    .store-nav-bar {
+      background: linear-gradient(90deg, #160508 0%, #30070e 50%, #160508 100%);
+      border-bottom: 1.5px solid rgba(252, 246, 186, 0.35);
+      padding: 9px 14px;
+      position: relative;
+      z-index: 999;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65), 0 2px 14px rgba(248, 86, 6, 0.22);
+    }
+    .store-nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .store-nav-inner::-webkit-scrollbar { display: none; }
+    .store-page-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(252, 246, 186, 0.28);
+      color: #e6d6d3;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .store-page-tab:hover {
+      border-color: #fcf6ba;
+      color: #fcf6ba;
+      box-shadow: 0 0 16px rgba(248, 86, 6, 0.45);
+      transform: translateY(-1px);
+    }
+    .store-page-tab.active {
+      background: var(--gold-grad);
+      color: #140507;
+      border-color: #fff;
+      box-shadow: 0 0 20px rgba(248, 86, 6, 0.7), 0 4px 18px rgba(252, 246, 186, 0.55);
+      animation: fireGlowPulse 2.6s ease-in-out infinite;
+    }
+    .store-tab-count {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.25);
+      color: inherit;
+      font-weight: 800;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 255px 1fr;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .category-sidebar {
+      background: var(--obsidian-card);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 18px rgba(248, 86, 6, 0.16);
+      max-height: 410px;
+      overflow-y: auto;
+    }
+    .cat-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 9px;
+      color: #f3e8e6;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .cat-item:hover, .cat-item.active {
+      background: linear-gradient(90deg, rgba(248, 86, 6, 0.25), rgba(122, 12, 24, 0.5), rgba(252, 246, 186, 0.16));
+      color: #fcf6ba;
+      border-left: 3px solid #fcf6ba;
+      box-shadow: inset 0 0 14px rgba(248, 86, 6, 0.35);
+    }
+
+    /* Promo Banner Carousel with Shining Fire Border */
+    .hero-slider {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background-image: linear-gradient(135deg, #2b060b, #14080a, #090607), var(--fire-grad);
+      background-origin: padding-box, border-box;
+      background-clip: padding-box, border-box;
+      background-size: 100% 100%, 300% 300%;
+      animation: borderFlow 3.5s linear infinite, fireGlowPulse 3.2s ease-in-out infinite;
+      min-height: 325px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease;
+      background-size: cover;
+      background-position: center;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(12, 4, 6, 0.94) 0%, rgba(36, 7, 12, 0.78) 58%, rgba(12, 4, 6, 0.28) 100%);
+    }
+    .slide-content {
+      position: relative;
+      z-index: 2;
+      max-width: 540px;
+    }
+    .slide-tag {
+      display: inline-block;
+      background: var(--gold-grad);
+      color: #140507;
+      font-weight: 800;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 16px rgba(248, 86, 6, 0.55);
+    }
+    .slide-content h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      color: #fff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.8), 0 0 22px rgba(248, 86, 6, 0.35);
+    }
+    .slide-content p {
+      font-size: 14px;
+      color: #e6d6d3;
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+
+    .cta-gold-btn {
+      position: relative;
+      overflow: hidden;
+      background: var(--gold-grad);
+      color: #140507;
+      border: 1px solid #fffbe0;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 12.5px;
+      cursor: pointer;
+      box-shadow: 0 0 18px rgba(248, 86, 6, 0.5), 0 4px 20px rgba(191, 149, 63, 0.5);
+      transition: transform 0.2s, box-shadow 0.25s;
+    }
+    .cta-gold-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -130%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      transform: skewX(-22deg);
+      animation: btnShineSweep 3.2s ease-in-out infinite;
+    }
+    @keyframes btnShineSweep {
+      0% { left: -130%; }
+      50%, 100% { left: 160%; }
+    }
+    .cta-gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 26px rgba(248, 86, 6, 0.85), 0 0 18px rgba(252, 246, 186, 0.75);
+    }
+
+    .slider-dots {
+      position: absolute;
+      bottom: 14px;
+      left: 32px;
+      z-index: 3;
+      display: flex;
+      gap: 8px;
+    }
+    .dot {
+      width: 24px;
+      height: 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.3);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .dot.active {
+      width: 38px;
+      background: #fcf6ba;
+      box-shadow: 0 0 14px #f85606, 0 0 10px #fcf6ba;
+    }
+
+    /* Mobile Category Pills */
+    .mobile-pills {
+      display: none;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .mobile-pills::-webkit-scrollbar { display: none; }
+    .pill-chip {
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--obsidian-card);
+      border: 1px solid var(--gold-border);
+      color: #f3e8e6;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill-chip.active {
+      background: var(--gold-grad);
+      color: #140507;
+      border-color: #fff;
+      box-shadow: 0 0 16px rgba(248, 86, 6, 0.65);
+    }
+
+    /* Flash Sale Bar */
+    .flash-bar {
+      background: linear-gradient(135deg, #1f080d 0%, #330b13 50%, #1f080d 100%);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6), 0 0 20px rgba(248, 86, 6, 0.25);
+      animation: fireGlowPulse 3.6s ease-in-out infinite;
+    }
+    .flash-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .flash-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fcf6ba;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      text-shadow: 0 0 14px rgba(248, 86, 6, 0.6);
+    }
+    .countdown-boxes {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .time-box {
+      background: linear-gradient(135deg, #9e1020, #5c0711);
+      border: 1px solid rgba(252, 246, 186, 0.55);
+      color: #fcf6ba;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      min-width: 34px;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(248, 86, 6, 0.45);
+    }
+
+    /* Product Grid */
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .section-heading h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      position: relative;
+      background: linear-gradient(165deg, #1b0c10 0%, #0d0608 100%);
+      border: 1px solid rgba(252, 246, 186, 0.25);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: #fcf6ba;
+      box-shadow: 0 14px 34px rgba(248, 86, 6, 0.38), 0 0 22px rgba(252, 246, 186, 0.32);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      height: 195px;
+      background: #210d12;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+    .product-card:hover .card-img-wrap img {
+      transform: scale(1.08);
+    }
+
+    .discount-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: linear-gradient(135deg, #ff3d00, #9e1020);
+      border: 1px solid #fcf6ba;
+      color: #fcf6ba;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 6px;
+      z-index: 2;
+      box-shadow: 0 0 14px rgba(248, 86, 6, 0.75);
+      animation: fireGlowPulse 2.2s ease-in-out infinite;
+    }
+    .photo-count-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(12, 4, 6, 0.85);
+      border: 1px solid rgba(252, 246, 186, 0.45);
+      color: #fcf6ba;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    .card-body {
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #ffb74d;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fffaf5;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .card-desc-snippet {
+      font-size: 11.5px;
+      color: #c9b5b2;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .price-row {
+      margin-top: auto;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .price-now {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fcf6ba;
+      text-shadow: 0 0 10px rgba(248, 86, 6, 0.35);
+    }
+    .price-old {
+      font-size: 12px;
+      color: #8f7a77;
+      text-decoration: line-through;
+    }
+
+    .rating-stock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #fbbf24;
+      margin-bottom: 10px;
+    }
+    .stock-bar-bg {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-bottom: 11px;
+    }
+    .stock-bar-fill {
+      height: 100%;
+      background: var(--fire-grad);
+      background-size: 200% 100%;
+      animation: borderFlow 3s linear infinite;
+      border-radius: 99px;
+    }
+
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .btn-cart {
+      background: rgba(252, 246, 186, 0.1);
+      border: 1px solid rgba(252, 246, 186, 0.38);
+      color: #fcf6ba;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-cart:hover {
+      background: rgba(248, 86, 6, 0.22);
+      border-color: #fcf6ba;
+      box-shadow: 0 0 14px rgba(248, 86, 6, 0.45);
+    }
+    .btn-buy-wa {
+      background: linear-gradient(135deg, #c61818, #f85606);
+      border: 1px solid rgba(252, 246, 186, 0.55);
+      color: #fffbe0;
+      padding: 8px 6px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 0 12px rgba(248, 86, 6, 0.4);
+    }
+    .btn-buy-wa:hover {
+      filter: brightness(1.15);
+      box-shadow: 0 0 20px rgba(248, 86, 6, 0.8), 0 0 12px rgba(252, 246, 186, 0.5);
+    }
+
+    /* FOOTER */
+    footer.site-footer {
+      position: relative;
+      background: linear-gradient(180deg, #0d0507 0%, #26060b 60%, #070304 100%);
+      padding-top: 75px;
+      margin-top: 50px;
+      overflow: hidden;
+      border-top: 1.5px solid rgba(252, 246, 186, 0.35);
+      z-index: 2;
+    }
+
+    .footer-waves {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .footer-waves svg {
+      position: relative;
+      display: block;
+      width: calc(200% + 1.3px);
+      height: 68px;
+      animation: waveSlide 12s linear infinite;
+    }
+    @keyframes waveSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .footer-orb {
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(248, 86, 6, 0.25), rgba(191, 149, 63, 0.12), transparent 70%);
+      filter: blur(25px);
+      animation: floatOrb 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes floatOrb {
+      from { transform: translate(-20px, -10px); }
+      to { transform: translate(35px, 25px); }
+    }
+
+    .footer-grid {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 16px 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 26px;
+      position: relative;
+      z-index: 2;
+    }
+    .footer-col h4 {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      color: #fcf6ba;
+      margin-bottom: 12px;
+    }
+    .footer-col p, .footer-col li {
+      font-size: 13px;
+      color: #c9b5b2;
+      line-height: 1.7;
+      list-style: none;
+    }
+    .bank-card-mini {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(252, 246, 186, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      color: #fffaf5;
+    }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: #c9b5b2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1280px;
+      margin: 0 auto;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* MODALS & DRAWERS */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 2, 3, 0.85);
+      backdrop-filter: blur(10px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .gold-vault-modal {
+      width: 100%;
+      max-width: 840px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: radial-gradient(circle at top right, #3c0911 0%, #14070a 50%, #080405 100%);
+      border: 2px solid transparent;
+      background-clip: padding-box;
+      position: relative;
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 0 55px rgba(248, 86, 6, 0.35), 0 0 40px rgba(191, 149, 63, 0.35), inset 0 0 30px rgba(252, 246, 186, 0.06);
+    }
+    .gold-vault-modal::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      border-radius: 21px;
+      background: var(--fire-grad);
+      background-size: 250% 250%;
+      animation: borderFlow 3.5s linear infinite;
+      z-index: -1;
+    }
+
+    .vault-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(252, 246, 186, 0.25);
+      margin-bottom: 16px;
+    }
+    .vault-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(248, 86, 6, 0.16);
+      border: 1px solid #fcf6ba;
+      color: #fcf6ba;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      box-shadow: 0 0 12px rgba(248, 86, 6, 0.45);
+    }
+
+    /* Admin Tabs */
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(252, 246, 186, 0.18);
+      padding-bottom: 10px;
+    }
+    .admin-tab-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(252, 246, 186, 0.25);
+      color: #e6d6d3;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .admin-tab-btn:hover {
+      border-color: #fcf6ba;
+      box-shadow: 0 0 12px rgba(248, 86, 6, 0.35);
+    }
+    .admin-tab-btn.active {
+      background: var(--gold-grad);
+      color: #140507;
+      border-color: #fff;
+      box-shadow: 0 0 16px rgba(248, 86, 6, 0.55);
+    }
+
+    .admin-box-card {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(252, 246, 186, 0.24);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .admin-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border: 1px solid rgba(252, 246, 186, 0.2);
+      background: rgba(14, 5, 7, 0.75);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .admin-thumb-sm {
+      width: 56px;
+      height: 44px;
+      border-radius: 7px;
+      object-fit: cover;
+      border: 1px solid rgba(252, 246, 186, 0.4);
+      flex-shrink: 0;
+    }
+
+    .btn-edit-sm {
+      background: rgba(252, 246, 186, 0.14);
+      border: 1px solid #fcf6ba;
+      color: #fcf6ba;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .btn-edit-sm:hover {
+      background: rgba(248, 86, 6, 0.25);
+      box-shadow: 0 0 10px rgba(248, 86, 6, 0.45);
+    }
+    .btn-del-sm {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .form-group label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fcf6ba;
+    }
+    .gold-input, .gold-select, .gold-textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(252, 246, 186, 0.32);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+      transition: all 0.25s;
+    }
+    .gold-input:focus, .gold-select:focus, .gold-textarea:focus {
+      border-color: #fcf6ba;
+      box-shadow: 0 0 16px rgba(248, 86, 6, 0.35), 0 0 12px rgba(252, 246, 186, 0.25);
+    }
+    .gold-select option {
+      background: #190b0f;
+      color: #fff;
+    }
+
+    .multi-upload-zone {
+      border: 2px dashed rgba(252, 246, 186, 0.55);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(248, 86, 6, 0.1), rgba(122, 12, 24, 0.18));
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-bottom: 12px;
+    }
+    .multi-upload-zone:hover {
+      border-color: #fcf6ba;
+      box-shadow: 0 0 24px rgba(248, 86, 6, 0.35), 0 0 18px rgba(252, 246, 186, 0.25);
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .preview-thumb {
+      position: relative;
+      height: 84px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(252, 246, 186, 0.3);
+    }
+    .preview-thumb.is-cover {
+      border-color: #fcf6ba;
+      box-shadow: 0 0 16px rgba(248, 86, 6, 0.65), 0 0 12px rgba(252, 246, 186, 0.6);
+    }
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .thumb-star {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: rgba(0, 0, 0, 0.78);
+      color: #fcf6ba;
+      border: none;
+      border-radius: 5px;
+      font-size: 11px;
+      padding: 2px 5px;
+      cursor: pointer;
+    }
+    .thumb-del {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      font-size: 11px;
+      padding: 2px 5px;
+      cursor: pointer;
+    }
+
+    /* Slide-out Cart Drawer */
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 400px;
+      height: 100vh;
+      background: #120608;
+      border-left: 1.5px solid var(--gold-border);
+      z-index: 2100;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -15px 0 40px rgba(0, 0, 0, 0.85), -4px 0 24px rgba(248, 86, 6, 0.25);
+    }
+    .cart-drawer.open {
+      right: 0;
+    }
+    .cart-items-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .cart-row {
+      display: flex;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(252, 246, 186, 0.18);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .cart-row img {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    /* Live Order Toast & Floating Buttons */
+    .live-toast {
+      position: fixed;
+      bottom: 82px;
+      left: 16px;
+      background: rgba(25, 9, 13, 0.96);
+      border: 1px solid var(--gold-border);
+      border-left: 4px solid #f85606;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      color: #fffaf5;
+      z-index: 1500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65), 0 0 16px rgba(248, 86, 6, 0.35);
+      transform: translateX(-130%);
+      transition: transform 0.45s ease;
+      max-width: 280px;
+    }
+    .live-toast.show {
+      transform: translateX(0);
+    }
+
+    .floating-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 1500;
+      background: linear-gradient(135deg, #25d366, #128c7e);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5), 0 0 18px rgba(248, 86, 6, 0.35);
+    }
+
+    .floating-spin {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 1500;
+      background: var(--gold-grad);
+      color: #140507;
+      border: 1px solid #fffbe0;
+      padding: 11px 15px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(248, 86, 6, 0.55), 0 0 18px rgba(191, 149, 63, 0.55);
+      animation: fireGlowPulse 2.8s ease-in-out infinite;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .category-sidebar { display: none; }
+      .mobile-pills { display: flex; }
+      .header-inner { flex-wrap: wrap; }
+      .search-wrapper { order: 3; max-width: 100%; width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+      .slide-content h2 { font-size: 22px; }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Shining Fire Embers Layer -->
+  <div class="fire-embers-layer" id="fireEmbersLayer" aria-hidden="true"></div>
+
+  <!-- Top Shimmering Marquee -->
+  <div class="top-marquee">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>🔥 SAIMA'S KITCHEN • 📱 MOBILE ACCESSORIES • 🛍️ ONLINE MART • 🔥 COMBO DEALS</span>
+      <span>🚚 FAST HOME DELIVERY ACROSS PAKISTAN • FRESH &amp; ORIGINAL PRODUCTS</span>
+      <span>📞 DIRECT WHATSAPP ORDER: +92-337-3143843</span>
+      <span>✨ 4 STORES IN 1 APP — SWITCH PAGES ANYTIME</span>
+      <span>🔥 SAIMA'S KITCHEN • 📱 MOBILE ACCESSORIES • 🛍️ ONLINE MART • 🔥 COMBO DEALS</span>
+      <span>📞 DIRECT WHATSAPP ORDER: +92-337-3143843</span>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="brand-box" onclick="switchStorePage('kitchen')">
+        <div class="brand-logo-icon" id="brandLogoIcon">S</div>
+        <div class="brand-title">
+          <h1 class="gold-text" id="brandMainTitle">Saima's</h1>
+          <span id="brandSubTitle">Homemade Food Service</span>
+        </div>
+      </div>
+
+      <div class="search-wrapper">
+        <input type="text" id="searchInput" placeholder="Search Chicken Biryani, Chicken Qorma, Airbuds, Power Bank, Online Mart..." oninput="renderProducts()" />
+        <button class="search-btn" onclick="renderProducts()">🔍 Search</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="icon-pill-btn" onclick="openAdminGate()" title="Owner Admin Vault">
+          🔒 <span class="hide-sm">Owner Vault</span>
+        </button>
+        <button class="icon-pill-btn" onclick="toggleCart(true)">
+          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 4-Page Store Switcher Bar -->
+  <nav class="store-nav-bar" aria-label="Store Pages">
+    <div class="store-nav-inner" id="storePageTabs"></div>
+  </nav>
+
+  <div class="container">
+    <!-- Mobile Category Chips -->
+    <div class="mobile-pills" id="mobilePills"></div>
+
+    <!-- Hero Section -->
+    <div class="hero-grid">
+      <aside class="category-sidebar" id="desktopSidebar"></aside>
+      <div class="hero-slider" id="heroSlider"></div>
+    </div>
+
+    <!-- Flash Sale / Today's Special Bar -->
+    <div class="flash-bar" id="flashSection">
+      <div class="flash-left">
+        <div class="flash-title" id="flashBarTitle">🔥 TODAY'S KITCHEN SPECIAL</div>
+        <span style="font-size:13px; color:#e6d6d3; font-weight:600;">Order window:</span>
+        <div class="countdown-boxes">
+          <div class="time-box" id="cdHours">04</div>:
+          <div class="time-box" id="cdMins">35</div>:
+          <div class="time-box" id="cdSecs">20</div>
+        </div>
+      </div>
+      <div style="font-size:12px; color:#fcf6ba; font-weight:700;" id="flashContactText">
+        📞 WhatsApp: +92-337-3143843
+      </div>
+    </div>
+
+    <!-- Menu / Product Catalog -->
+    <div class="section-heading">
+      <h3 class="gold-text" id="catalogHeading">🔥 Fresh From Saima's Kitchen</h3>
+      <span id="productTotalBadge" style="font-size:12px; color:#c9b5b2; font-weight:700;">Showing 0 items</span>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-waves">
+      <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,30 C300,90 600,0 900,60 C1050,90 1150,40 1200,30 L1200,120 L0,120 Z" fill="rgba(248, 86, 6, 0.22)"></path>
+        <path d="M0,55 C250,15 550,95 850,40 C1020,10 1130,70 1200,55 L1200,120 L0,120 Z" fill="rgba(252, 246, 186, 0.1)"></path>
+      </svg>
+    </div>
+    <div class="footer-orb" style="top: 40px; left: 10%;"></div>
+    <div class="footer-orb" style="bottom: 20px; right: 12%; animation-delay: 2s;"></div>
+
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Store Pages</h4>
+        <ul>
+          <li style="cursor:pointer;" onclick="switchStorePage('kitchen')">• 🍲 Saima's Kitchen</li>
+          <li style="cursor:pointer;" onclick="switchStorePage('mobile')">• 📱 Mobile Accessories</li>
+          <li style="cursor:pointer;" onclick="switchStorePage('mart')">• 🛍️ Online Mart</li>
+          <li style="cursor:pointer;" onclick="switchStorePage('deals')">• 🔥 All Stores / Deals</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Payment &amp; Order Channels</h4>
+        <div id="footerBanksList"></div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span id="footerCopyrightText">&copy; 2026 Saima's Multi-Store Hub. Fresh • Hygienic • Original.</span>
+      <span id="footerWhatsappText">Direct WhatsApp: +92-337-3143843</span>
+    </div>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="cart-drawer" id="cartDrawer">
+    <div class="vault-header" style="padding: 16px; margin-bottom: 0;">
+      <div>
+        <h3 class="gold-text" style="font-size: 18px;">🛒 Your Shopping Basket</h3>
+        <span id="cartSubtitle" style="font-size: 12px; color: #c9b5b2;">0 items selected</span>
+      </div>
+      <button class="icon-pill-btn" onclick="toggleCart(false)">✕</button>
+    </div>
+
+    <div class="cart-items-list" id="cartItemsList"></div>
+
+    <div style="padding: 16px; border-top: 1px solid rgba(252, 246, 186, 0.25); background: #0b0406;">
+      <div style="display:flex; justify-content:space-between; font-size:15px; font-weight:800; margin-bottom:12px;">
+        <span>Total Amount:</span>
+        <span style="color:#fcf6ba;" id="cartTotalPrice">PKR 0</span>
+      </div>
+      <button class="btn-buy-wa" style="width:100%; padding:11px; font-size:13px;" id="cartCheckoutBtn" onclick="checkoutWhatsApp()">
+        📲 Order on WhatsApp (+92-337-3143843)
+      </button>
+    </div>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target===this) closeDetailModal()">
+    <div class="gold-vault-modal" id="detailModalContent"></div>
+  </div>
+
+  <!-- Owner Admin Vault Modal -->
+  <div class="modal-backdrop" id="adminModal" onclick="if(event.target===this) closeAdminModal()">
+    <div class="gold-vault-modal">
+      <div class="vault-header">
+        <div>
+          <div class="vault-badge">🔥 SAIMA'S OWNER VAULT</div>
+          <h3 class="gold-text" style="font-size: 20px;">Multi-Store Control Center</h3>
+        </div>
+        <button class="icon-pill-btn" onclick="closeAdminModal()">✕</button>
+      </div>
+
+      <div id="adminLockView">
+        <div class="form-group">
+          <label>Enter Admin PIN</label>
+          <input type="password" id="adminPinInput" class="gold-input" placeholder="Enter PIN" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+        </div>
+        <button class="cta-gold-btn" onclick="unlockAdmin()">Unlock Vault 🔓</button>
+      </div>
+
+      <div id="adminStudioView" style="display:none;">
+        <div class="admin-tabs">
+          <button class="admin-tab-btn active" id="tabProductsBtn" onclick="switchAdminTab('products')">🍲 Products</button>
+          <button class="admin-tab-btn" id="tabBannersBtn" onclick="switchAdminTab('banners')">🖼️ Hero Banners</button>
+          <button class="admin-tab-btn" id="tabCategoriesBtn" onclick="switchAdminTab('categories')">🗂️ Categories</button>
+          <button class="admin-tab-btn" id="tabBanksBtn" onclick="switchAdminTab('banks')">🏦 Payments</button>
+          <button class="admin-tab-btn" id="tabSettingsBtn" onclick="switchAdminTab('settings')">⚙️ Brand &amp; Settings</button>
+        </div>
+
+        <!-- 1. MENU / PRODUCTS MANAGER -->
+        <div id="panelProducts">
+          <div class="admin-box-card">
+            <h4 id="prodFormHeading" style="color:#fcf6ba; margin-bottom:12px; font-size:14px;">➕ Add New Product / Dish</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Store Page</label>
+                <select id="newProdStore" class="gold-select" onchange="updateAdminCategoryDropdown()">
+                  <option value="kitchen">🍲 Saima's Kitchen</option>
+                  <option value="mobile">📱 Mobile Accessories</option>
+                  <option value="mart">🛍️ Online Mart</option>
+                  <option value="deals">🔥 All Stores / Deals</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Product / Dish Title</label>
+                <input type="text" id="newProdTitle" class="gold-input" placeholder="e.g., Chicken Biryani / Chicken Qorma / Airbuds" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Category</label>
+                <select id="newProdCat" class="gold-select"></select>
+              </div>
+              <div class="form-group">
+                <label>Price (PKR)</label>
+                <input type="number" id="newProdPrice" class="gold-input" placeholder="e.g., 650" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Old Price (PKR - Optional)</label>
+                <input type="number" id="newProdOldPrice" class="gold-input" placeholder="e.g., 800" />
+              </div>
+              <div class="form-group">
+                <label>Filter Admin List by Page</label>
+                <select id="adminFilterStore" class="gold-select" onchange="renderAdminProducts()">
+                  <option value="all">All Pages (Show Everything)</option>
+                  <option value="kitchen">🍲 Saima's Kitchen</option>
+                  <option value="mobile">📱 Mobile Accessories</option>
+                  <option value="mart">🛍️ Online Mart</option>
+                  <option value="deals">🔥 All Stores / Deals</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description</label>
+              <textarea id="newProdDesc" rows="2" class="gold-textarea" placeholder="Product details, specs, serving size, or ingredients..."></textarea>
+            </div>
+
+            <input type="file" id="multiPhotoInput" accept="image/*" multiple style="display:none;" onchange="handlePhotoFiles(this.files)" />
+            <div class="multi-upload-zone" onclick="document.getElementById('multiPhotoInput').click()">
+              <div style="font-size:13.5px; font-weight:800; color:#fcf6ba;">📸 Choose Photo(s) From Gallery (Multiple Supported)</div>
+              <div style="font-size:11.5px; color:#c9b5b2; margin-top:4px;">Tap ★ on any photo to set it as Cover Photo, or ✕ to delete</div>
+            </div>
+
+            <div class="preview-strip" id="photoPreviewStrip"></div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-gold-btn" id="saveProdBtn" onclick="saveProductForm()">💾 Save Item</button>
+              <button class="icon-pill-btn" id="cancelProdEditBtn" style="display:none;" onclick="cancelProductEdit()">Cancel Edit</button>
+              <button class="icon-pill-btn" onclick="resetDemoProducts()">↺ Reset Default Items</button>
+            </div>
+          </div>
+
+          <div id="adminProductList"></div>
+        </div>
+
+        <!-- 2. HERO BANNERS MANAGER -->
+        <div id="panelBanners" style="display:none;">
+          <div class="admin-box-card">
+            <h4 id="bannerFormHeading" style="color:#fcf6ba; margin-bottom:12px; font-size:14px;">➕ Add / Edit Hero Banner</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Store Page</label>
+                <select id="bannerStoreInput" class="gold-select" onchange="updateBannerTargetCategories()">
+                  <option value="kitchen">🍲 Saima's Kitchen</option>
+                  <option value="mobile">📱 Mobile Accessories</option>
+                  <option value="mart">🛍️ Online Mart</option>
+                  <option value="deals">🔥 All Stores / Deals</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Top Tag Badge</label>
+                <input type="text" id="bannerTagInput" class="gold-input" placeholder="e.g., 🔥 Fresh Dum Biryani • 🔥 Shahi Chicken Qorma" />
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Banner Heading</label>
+                <input type="text" id="bannerTitleInput" class="gold-input" placeholder="e.g., Chicken Biryani &amp; Shahi Chicken Qorma" />
+              </div>
+              <div class="form-group">
+                <label>Button Text</label>
+                <input type="text" id="bannerBtnTextInput" class="gold-input" placeholder="e.g., Order Biryani &amp; Qorma 🔥" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Banner Subtitle / Description</label>
+              <textarea id="bannerDescInput" rows="2" class="gold-textarea" placeholder="Short promo message..."></textarea>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Target Category on Click</label>
+                <select id="bannerTargetCatInput" class="gold-select"></select>
+              </div>
+              <div class="form-group">
+                <label>Filter Banner List by Page</label>
+                <select id="adminFilterBannerStore" class="gold-select" onchange="renderAdminBanners()">
+                  <option value="all">All Pages</option>
+                  <option value="kitchen">🍲 Saima's Kitchen</option>
+                  <option value="mobile">📱 Mobile Accessories</option>
+                  <option value="mart">🛍️ Online Mart</option>
+                  <option value="deals">🔥 All Stores / Deals</option>
+                </select>
+              </div>
+            </div>
+
+            <input type="file" id="bannerFileInput" accept="image/*" style="display:none;" onchange="handleBannerFile(this.files)" />
+            <div class="multi-upload-zone" onclick="document.getElementById('bannerFileInput').click()">
+              <div style="font-size:13.5px; font-weight:800; color:#fcf6ba;">🖼️ Choose Banner Photo From Gallery</div>
+              <div style="font-size:11.5px; color:#c9b5b2; margin-top:4px;">Tap to select an image file from your device</div>
+            </div>
+
+            <div id="bannerPreviewBox" style="margin-bottom:14px;"></div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-gold-btn" onclick="saveBannerForm()">💾 Save Banner</button>
+              <button class="icon-pill-btn" id="cancelBannerEditBtn" style="display:none;" onclick="cancelBannerEdit()">Cancel Edit</button>
+              <button class="icon-pill-btn" onclick="resetDemoBanners()">↺ Reset Default Banners</button>
+            </div>
+          </div>
+
+          <div id="adminBannerList"></div>
+        </div>
+
+        <!-- 3. CATEGORIES MANAGER (PER STORE PAGE) -->
+        <div id="panelCategories" style="display:none;">
+          <div class="admin-box-card">
+            <h4 id="catFormHeading" style="color:#fcf6ba; margin-bottom:12px; font-size:14px;">➕ Add / Edit Category</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Store Page</label>
+                <select id="catStoreInput" class="gold-select" onchange="renderAdminCategories()">
+                  <option value="kitchen">🍲 Saima's Kitchen</option>
+                  <option value="mobile">📱 Mobile Accessories</option>
+                  <option value="mart">🛍️ Online Mart</option>
+                  <option value="deals">🔥 All Stores / Deals</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Category Emoji / Icon</label>
+                <input type="text" id="catIconInput" class="gold-input" placeholder="e.g., 🍛 or 📱 or 🛍️" maxlength="6" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Category Name</label>
+              <input type="text" id="catNameInput" class="gold-input" placeholder="e.g., Chicken Qorma &amp; Biryani" />
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-gold-btn" onclick="saveCategoryForm()">💾 Save Category</button>
+              <button class="icon-pill-btn" id="cancelCatEditBtn" style="display:none;" onclick="cancelCategoryEdit()">Cancel Edit</button>
+              <button class="icon-pill-btn" onclick="resetCategoriesForCurrentStore()">↺ Reset Page Categories</button>
+            </div>
+          </div>
+
+          <div id="adminCategoryList"></div>
+        </div>
+
+        <!-- 4. PAYMENT DETAILS MANAGER -->
+        <div id="panelBanks" style="display:none;">
+          <div class="admin-box-card">
+            <h4 id="bankFormHeading" style="color:#fcf6ba; margin-bottom:12px; font-size:14px;">➕ Add / Edit Payment Channel</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Channel Title</label>
+                <input type="text" id="bankTitleInput" class="gold-input" placeholder="e.g., Cash on Delivery / Bank Transfer" />
+              </div>
+              <div class="form-group">
+                <label>Account / Details</label>
+                <input type="text" id="bankDetailInput" class="gold-input" placeholder="e.g., +92-337-3143843 • Saima's Hub" />
+              </div>
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-gold-btn" onclick="saveBankForm()">💾 Save Payment Detail</button>
+              <button class="icon-pill-btn" id="cancelBankEditBtn" style="display:none;" onclick="cancelBankEdit()">Cancel Edit</button>
+            </div>
+          </div>
+
+          <div id="adminBankList"></div>
+        </div>
+
+        <!-- 5. BRAND & SITE SETTINGS MANAGER -->
+        <div id="panelSettings" style="display:none;">
+          <div class="admin-box-card">
+            <h4 style="color:#fcf6ba; margin-bottom:12px; font-size:14px;">⚙️ Brand Logo, WhatsApp &amp; Marquee Settings</h4>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Brand Logo Letter / Icon</label>
+                <input type="text" id="setBrandLogoInput" class="gold-input" placeholder="e.g., S" maxlength="4" />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Number (Digits with Country Code)</label>
+                <input type="text" id="setWhatsappInput" class="gold-input" placeholder="e.g., 923373143843" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Top Marquee Announcement Text</label>
+              <input type="text" id="setMarqueeInput" class="gold-input" placeholder="Announcement banner text..." />
+            </div>
+
+            <div class="form-group">
+              <label>Footer Copyright Text</label>
+              <input type="text" id="setCopyrightInput" class="gold-input" placeholder="© 2026 Saima's Multi-Store Hub..." />
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="cta-gold-btn" onclick="saveSiteSettings()">💾 Save Settings</button>
+              <button class="icon-pill-btn" onclick="resetSiteSettings()">↺ Reset Default Settings</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spin Wheel Modal -->
+  <div class="modal-backdrop" id="spinModal" onclick="if(event.target===this) closeSpinModal()">
+    <div class="gold-vault-modal" style="max-width:440px; text-align:center;">
+      <div class="vault-header">
+        <h3 class="gold-text" style="font-size:18px;">🎡 Saima's Multi-Store Spin</h3>
+        <button class="icon-pill-btn" onclick="closeSpinModal()">✕</button>
+      </div>
+      <p style="font-size:13px; color:#e6d6d3; margin-bottom:16px;">Spin for a special treat or store discount voucher!</p>
+      <div id="spinResultBox" style="padding:18px; border-radius:12px; background:rgba(252,246,186,0.08); border:1px solid var(--gold-border); font-size:15px; font-weight:800; color:#fcf6ba; margin-bottom:16px;">
+        Ready to Spin!
+      </div>
+      <button class="cta-gold-btn" onclick="runLuckySpin()">✨ Spin Now</button>
+    </div>
+  </div>
+
+  <!-- Live Toast & Floating Controls -->
+  <div class="live-toast" id="liveToast"></div>
+  <button class="floating-spin" onclick="openSpinModal()">🎡 Treat Spin</button>
+  <a class="floating-wa" id="floatingWaBtn" href="https://wa.me/923373143843?text=Assalam-o-Alaikum%20Saima's%20Multi-Store%20Hub%2C%20mujhe%20order%20karna%20hai." target="_blank" rel="noopener">
+    💬 WhatsApp Order
+  </a>
+
+  <script>
+    const DEFAULT_WHATSAPP_NUMBER = "923373143843";
+    const ADMIN_PIN = "7866";
+
+    const DEFAULT_STORE_PAGES = {
+      kitchen: {
+        id: "kitchen",
+        label: "Saima's Kitchen",
+        icon: "🍲",
+        brandTitle: "Saima's Kitchen",
+        brandSub: "Homemade Food Service",
+        flashTitle: "🔥 TODAY'S KITCHEN SPECIAL",
+        defaultHeading: "🔥 Fresh From Saima's Kitchen",
+        categories: [
+          { name: "All", icon: "🔥" },
+          { name: "Biryani & Pulao", icon: "🍛" },
+          { name: "Chicken Qorma & Handi", icon: "🍲" },
+          { name: "Daily Meal Boxes", icon: "🍱" },
+          { name: "Karahi & BBQ", icon: "🍖" },
+          { name: "Snacks & Kababs", icon: "🥟" },
+          { name: "Desserts & Drinks", icon: "🍮" },
+          { name: "Frozen & Ready-to-Cook", icon: "❄️" }
+        ]
+      },
+      mobile: {
+        id: "mobile",
+        label: "Mobile Accessories",
+        icon: "📱",
+        brandTitle: "Mobile Accessories",
+        brandSub: "Premium Tech & Gadgets",
+        flashTitle: "⚡ MOBILE ACCESSORIES FLASH DEALS",
+        defaultHeading: "📱 Latest Mobile Accessories",
+        categories: [
+          { name: "All", icon: "📱" },
+          { name: "Airbuds & Earbuds", icon: "🎧" },
+          { name: "Fast Chargers & Adapters", icon: "🔌" },
+          { name: "Charging Cables", icon: "🧵" },
+          { name: "Power Banks", icon: "🔋" },
+          { name: "Smart Watches", icon: "⌚" },
+          { name: "Mobile Covers & Cases", icon: "🛡️" },
+          { name: "Screen Protectors & Glass", icon: "📲" },
+          { name: "Handsfree & Neckbands", icon: "🎙️" },
+          { name: "Car Holders & Stands", icon: "🚗" }
+        ]
+      },
+      mart: {
+        id: "mart",
+        label: "Online Mart",
+        icon: "🛍️",
+        brandTitle: "Online Mart",
+        brandSub: "Daily Essentials & Lifestyle",
+        flashTitle: "🛍️ ONLINE MART SUPER SAVERS",
+        defaultHeading: "🛍️ Saima's Online Mart Collection",
+        categories: [
+          { name: "All", icon: "🛍️" },
+          { name: "Monthly Grocery & Ration", icon: "🧺" },
+          { name: "Spices & Cooking Oil", icon: "🫙" },
+          { name: "Home & Kitchen Gadgets", icon: "🏠" },
+          { name: "Cosmetics & Skincare", icon: "💄" },
+          { name: "Fragrances & Perfumes", icon: "✨" },
+          { name: "Ladies Handbags & Fashion", icon: "👜" },
+          { name: "Watches & Jewelry", icon: "💎" },
+          { name: "Kids Toys & Gifts", icon: "🎁" },
+          { name: "Electronics & Home Appliances", icon: "🔌" }
+        ]
+      },
+      deals: {
+        id: "deals",
+        label: "All Stores / Deals",
+        icon: "🔥",
+        brandTitle: "Saima's Hub",
+        brandSub: "Kitchen • Mobile Accessories • Online Mart",
+        flashTitle: "🔥 MEGA COMBO & MULTI-STORE DEALS",
+        defaultHeading: "🔥 All Stores Featured & Combo Deals",
+        categories: [
+          { name: "All", icon: "🔥" },
+          { name: "Mega Combo Bundles", icon: "🎁" },
+          { name: "Saima's Kitchen", icon: "🍲" },
+          { name: "Mobile Accessories", icon: "📱" },
+          { name: "Online Mart", icon: "🛍️" },
+          { name: "Flash Deals Under 1500", icon: "⚡" }
+        ]
+      }
+    };
+
+    function cloneDefaultCategories() {
+      const map = {};
+      Object.keys(DEFAULT_STORE_PAGES).forEach(k => {
+        map[k] = DEFAULT_STORE_PAGES[k].categories.map(c => ({ ...c }));
+      });
+      return map;
+    }
+
+    const DEFAULT_PRODUCTS = [
+      // 1. Saima's Kitchen (Chicken Biryani + Chicken Qorma + Classics)
+      {
+        id: "sf1",
+        store: "kitchen",
+        title: "Saima's Special Chicken Biryani",
+        category: "Biryani & Pulao",
+        price: 650,
+        oldPrice: 800,
+        rating: "5.0",
+        sold: 184,
+        stockPct: 78,
+        desc: "Aromatic basmati rice, tender marinated chicken & traditional spices served fresh with raita.",
+        images: [
+          "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "sf_qorma",
+        store: "kitchen",
+        title: "Shahi Deshi Chicken Qorma",
+        category: "Chicken Qorma & Handi",
+        price: 1650,
+        oldPrice: 2000,
+        rating: "5.0",
+        sold: 156,
+        stockPct: 72,
+        desc: "Rich velvety gravy cooked slowly with browned onions, yogurt, pure ghee, kewra & aromatic spices.",
+        images: [
+          "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "sf3",
+        store: "kitchen",
+        title: "Executive Homemade Lunch / Dinner Box",
+        category: "Daily Meal Boxes",
+        price: 750,
+        oldPrice: 900,
+        rating: "4.9",
+        sold: 230,
+        stockPct: 80,
+        desc: "Fresh homemade salan, 2 soft rotis, salad & sweet treat packed hygienically.",
+        images: [
+          "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "sf4",
+        store: "kitchen",
+        title: "Homemade Shami Kabab & Roll Platter (12 pcs)",
+        category: "Snacks & Kababs",
+        price: 1200,
+        oldPrice: 1450,
+        rating: "5.0",
+        sold: 185,
+        stockPct: 68,
+        desc: "Freshly minced meat & chana daal shami kababs with mint chutney, zero preservatives.",
+        images: [
+          "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "sf5",
+        store: "kitchen",
+        title: "Homemade Kheer / Dessert Bowl",
+        category: "Desserts & Drinks",
+        price: 550,
+        oldPrice: 700,
+        rating: "4.8",
+        sold: 98,
+        stockPct: 55,
+        desc: "Slow-simmered milk dessert topped with almonds, pistachios & green cardamom.",
+        images: [
+          "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+
+      // 2. Mobile Accessories
+      {
+        id: "ma1",
+        store: "mobile",
+        title: "Airbuds Pro ANC Wireless Earbuds",
+        category: "Airbuds & Earbuds",
+        price: 2850,
+        oldPrice: 3800,
+        rating: "4.9",
+        sold: 215,
+        stockPct: 78,
+        desc: "Active Noise Cancellation, deep bass, touch controls & 24-hour MagSafe charging case.",
+        images: [
+          "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "ma2",
+        store: "mobile",
+        title: "65W GaN Super Fast Charger + Type-C Cable",
+        category: "Fast Chargers & Adapters",
+        price: 2200,
+        oldPrice: 2900,
+        rating: "5.0",
+        sold: 174,
+        stockPct: 82,
+        desc: "Dual-port PD fast charging adapter with braided 100W Type-C cable & heat protection.",
+        images: [
+          "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "ma3",
+        store: "mobile",
+        title: "20,000mAh 22.5W Fast Power Bank with LED Display",
+        category: "Power Banks",
+        price: 4450,
+        oldPrice: 5500,
+        rating: "4.9",
+        sold: 142,
+        stockPct: 65,
+        desc: "High-capacity slim power bank with digital battery indicator, dual USB & Type-C output.",
+        images: [
+          "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "ma4",
+        store: "mobile",
+        title: "Series 9 Ultra AMOLED Smart Watch (7 Straps)",
+        category: "Smart Watches",
+        price: 3950,
+        oldPrice: 5200,
+        rating: "4.8",
+        sold: 196,
+        stockPct: 71,
+        desc: "HD Always-On AMOLED screen, Bluetooth calling, heart rate monitor & 7 interchangeable straps.",
+        images: [
+          "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "ma5",
+        store: "mobile",
+        title: "Luxury Magnetic Shockproof Case + Screen Glass",
+        category: "Mobile Covers & Cases",
+        price: 950,
+        oldPrice: 1350,
+        rating: "4.9",
+        sold: 310,
+        stockPct: 85,
+        desc: "Matte anti-fingerprint armor back cover with camera lens ring & full-glue screen protector.",
+        images: [
+          "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+
+      // 3. Online Mart
+      {
+        id: "om1",
+        store: "mart",
+        title: "Monthly Kitchen Grocery & Spice Saver Box",
+        category: "Monthly Grocery & Ration",
+        price: 3490,
+        oldPrice: 4200,
+        rating: "5.0",
+        sold: 128,
+        stockPct: 74,
+        desc: "5kg Super Kernel Basmati Rice, pure cooking oil, premium tea & aromatic whole masalas.",
+        images: [
+          "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "om2",
+        store: "mart",
+        title: "Portable Electric Mini Chopper & Blender",
+        category: "Home & Kitchen Gadgets",
+        price: 1650,
+        oldPrice: 2250,
+        rating: "4.8",
+        sold: 205,
+        stockPct: 69,
+        desc: "USB rechargeable stainless-steel 3-blade chopper for garlic, onions, veggies & chutneys.",
+        images: [
+          "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "om3",
+        store: "mart",
+        title: "Organic Herbal Glow Skincare & Rose Mist Kit",
+        category: "Cosmetics & Skincare",
+        price: 1950,
+        oldPrice: 2500,
+        rating: "4.9",
+        sold: 158,
+        stockPct: 77,
+        desc: "Vitamin C serum, pure rose water toner & hydrating aloe gel for fresh glowing skin.",
+        images: [
+          "https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "om4",
+        store: "mart",
+        title: "Royal Gold-Tone Ladies Handbag & Watch Set",
+        category: "Ladies Handbags & Fashion",
+        price: 2750,
+        oldPrice: 3600,
+        rating: "4.9",
+        sold: 134,
+        stockPct: 64,
+        desc: "Structured leatherette crossbody handbag paired with a classic gold-dial wrist watch.",
+        images: [
+          "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+      {
+        id: "om5",
+        store: "mart",
+        title: "Luxury Perfumed Gift Hamper & Scented Candles",
+        category: "Kids Toys & Gifts",
+        price: 2100,
+        oldPrice: 2700,
+        rating: "5.0",
+        sold: 92,
+        stockPct: 80,
+        desc: "Elegant gift box with oud mist, vanilla soy candles & greeting card for special occasions.",
+        images: [
+          "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=800&q=80"
+        ]
+      },
+
+      // 4. All Stores / Deals
+      {
+        id: "dl1",
+        store: "deals",
+        title: "Mega Combo: Chicken Biryani + Chicken Qorma + Airbuds",
+        category: "Mega Combo Bundles",
+        price: 4499,
+        oldPrice: 6100,
+        rating: "5.0",
+        sold: 88,
+        stockPct: 60,
+        desc: "Special multi-store bundle: Chicken Biryani + Shahi Chicken Qorma + Airbuds Pro wireless earbuds!",
+        images: [
+          "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
+        ]
+      }
+    ];
+
+    const DEFAULT_BANKS = [
+      { id: "sb1", title: "Direct WhatsApp Booking", detail: "+92-337-3143843 • Saima's Hub" },
+      { id: "sb2", title: "Cash on Delivery", detail: "Pay when your fresh or retail order arrives" },
+      { id: "sb3", title: "Online Bank / JazzCash / EasyPaisa", detail: "Share payment receipt on WhatsApp" }
+    ];
+
+    const DEFAULT_BANNERS = [
+      // Kitchen banners: Chicken Biryani & Chicken Qorma
+      {
+        id: "sbn_biryani",
+        store: "kitchen",
+        tag: "🔥 Fresh Dum Biryani • Ghar Ka Zaika",
+        title: "Saima's Special Chicken Biryani",
+        desc: "Khushbudar basmati chawal, taaza chicken aur khalis homemade masalon ke sath — garam-garam tayyar.",
+        btnText: "Order Chicken Biryani 🍛",
+        targetCat: "Biryani & Pulao",
+        image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: "sbn_qorma",
+        store: "kitchen",
+        tag: "🔥 Shahi Chicken Qorma • Rich & Aromatic",
+        title: "Authentic Deshi Chicken Qorma",
+        desc: "Dahi, brown pyaz aur khalis spices se slow-cooked shahi chicken qorma — naan ya roti ke sath lajawab.",
+        btnText: "Order Chicken Qorma 🍲",
+        targetCat: "Chicken Qorma & Handi",
+        image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=1200&q=80"
+      },
+      // Mobile Accessories banners
+      {
+        id: "sbn_mob1",
+        store: "mobile",
+        tag: "📱 Original Mobile Accessories",
+        title: "Mobile Accessories & Smart Gadgets",
+        desc: "Wireless Airbuds, 65W Fast Chargers, Power Banks, Smart Watches & Shockproof Covers.",
+        btnText: "Shop Airbuds & Audio 🎧",
+        targetCat: "Airbuds & Earbuds",
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1200&q=80"
+      },
+      {
+        id: "sbn_mob2",
+        store: "mobile",
+        tag: "⚡ Super Fast Charging",
+        title: "Power Banks & Fast Chargers",
+        desc: "High-speed reliable charging accessories with doorstep delivery.",
+        btnText: "Browse Chargers 🔌",
+        targetCat: "Fast Chargers & Adapters",
+        image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1200&q=80"
+      },
+      // Online Mart banner
+      {
+        id: "sbn_mart1",
+        store: "mart",
+        tag: "🛍️ Everything Under One Roof",
+        title: "Saima's Online Mart",
+        desc: "Monthly grocery & ration, spices & cooking oil, home & kitchen gadgets, cosmetics, handbags & gifts.",
+        btnText: "Shop Online Mart 🧺",
+        targetCat: "All",
+        image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=80"
+      },
+      // All Stores / Deals banner
+      {
+        id: "sbn_deals1",
+        store: "deals",
+        tag: "🔥 3 Stores • 1 Unified Basket",
+        title: "Saima's Multi-Store Mega Deals",
+        desc: "Order Chicken Biryani, Chicken Qorma, Mobile Accessories & Online Mart items in one basket!",
+        btnText: "View Combo Bundles 🎁",
+        targetCat: "Mega Combo Bundles",
+        image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1200&q=80"
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      brandLogo: "S",
+      whatsapp: DEFAULT_WHATSAPP_NUMBER,
+      marquee: "🔥 SAIMA'S KITCHEN • 📱 MOBILE ACCESSORIES • 🛍️ ONLINE MART • 🔥 COMBO DEALS • 🚚 FAST HOME DELIVERY ACROSS PAKISTAN • 📞 DIRECT WHATSAPP ORDER: +92-337-3143843",
+      copyright: "© 2026 Saima's Multi-Store Hub. Fresh • Hygienic • Original."
+    };
+
+    let storedProducts = JSON.parse(localStorage.getItem("saimas_products_v3") || "null");
+    if (!storedProducts) {
+      const prev2 = JSON.parse(localStorage.getItem("saimas_products_v2") || "null");
+      if (prev2 && Array.isArray(prev2) && prev2.length) {
+        const hasQorma = prev2.some(p => p.id === "sf_qorma" || /qorma/i.test(p.title || ""));
+        storedProducts = hasQorma ? prev2 : [DEFAULT_PRODUCTS[0], DEFAULT_PRODUCTS[1], ...prev2];
+      } else {
+        storedProducts = [...DEFAULT_PRODUCTS];
+      }
+    }
+
+    let products = storedProducts;
+    let banks = JSON.parse(localStorage.getItem("saimas_banks_v1") || "null") || [...DEFAULT_BANKS];
+    let banners = JSON.parse(localStorage.getItem("saimas_banners_v3") || "null") || [...DEFAULT_BANNERS];
+    let storeCategories = JSON.parse(localStorage.getItem("saimas_categories_v1") || "null") || cloneDefaultCategories();
+    let siteSettings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem("saimas_settings_v1") || "{}")) };
+    let cart = JSON.parse(localStorage.getItem("saimas_cart_v1") || "[]");
+
+    let activeStorePage = "kitchen";
+    let activeCategory = "All";
+    let uploadedPhotos = [];
+    let coverPhotoIndex = 0;
+    let editingProductId = null;
+    let editingBankId = null;
+    let editingBannerId = null;
+    let editingCategoryOldName = null;
+    let uploadedBannerDataUrl = "";
+    let slideIdx = 0;
+
+    function getWhatsappNumber() {
+      const cleaned = String(siteSettings.whatsapp || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, "");
+      return cleaned || DEFAULT_WHATSAPP_NUMBER;
+    }
+
+    function getCategoriesForStore(storeKey) {
+      const list = storeCategories[storeKey];
+      if (Array.isArray(list) && list.length) {
+        if (!list.some(c => c.name === "All")) {
+          return [{ name: "All", icon: (DEFAULT_STORE_PAGES[storeKey] && DEFAULT_STORE_PAGES[storeKey].icon) || "🔥" }, ...list];
+        }
+        return list;
+      }
+      return (DEFAULT_STORE_PAGES[storeKey] && DEFAULT_STORE_PAGES[storeKey].categories) || [{ name: "All", icon: "🔥" }];
+    }
+
+    function initFireEmbers() {
+      const layer = document.getElementById("fireEmbersLayer");
+      if (!layer) return;
+      const count = 22;
+      let html = "";
+      for (let i = 0; i < count; i++) {
+        const left = Math.floor(Math.random() * 100);
+        const size = 4 + Math.floor(Math.random() * 6);
+        const dur = (5.5 + Math.random() * 6.5).toFixed(2);
+        const delay = (Math.random() * 7).toFixed(2);
+        html += `<span class="ember-spark" style="left:${left}%; width:${size}px; height:${size}px; animation-duration:${dur}s; animation-delay:-${delay}s;"></span>`;
+      }
+      layer.innerHTML = html;
+    }
+
+    document.addEventListener("click", (e) => {
+      const dot = document.createElement("div");
+      dot.className = "ripple-dot";
+      dot.style.left = e.clientX + "px";
+      dot.style.top = e.clientY + "px";
+      document.body.appendChild(dot);
+      setTimeout(() => dot.remove(), 650);
+    });
+
+    function saveAllStorage() {
+      localStorage.setItem("saimas_products_v3", JSON.stringify(products));
+      localStorage.setItem("saimas_banks_v1", JSON.stringify(banks));
+      localStorage.setItem("saimas_banners_v3", JSON.stringify(banners));
+      localStorage.setItem("saimas_categories_v1", JSON.stringify(storeCategories));
+      localStorage.setItem("saimas_settings_v1", JSON.stringify(siteSettings));
+    }
+
+    function applySiteSettingsToUI() {
+      const wa = getWhatsappNumber();
+      const logoEl = document.getElementById("brandLogoIcon");
+      if (logoEl) logoEl.textContent = (siteSettings.brandLogo || "S").slice(0, 4);
+
+      const flashWa = document.getElementById("flashContactText");
+      if (flashWa) flashWa.textContent = `📞 WhatsApp: +${wa}`;
+
+      const footerWa = document.getElementById("footerWhatsappText");
+      if (footerWa) footerWa.textContent = `Direct WhatsApp: +${wa}`;
+
+      const footerCopy = document.getElementById("footerCopyrightText");
+      if (footerCopy) footerCopy.textContent = siteSettings.copyright || DEFAULT_SETTINGS.copyright;
+
+      const checkoutBtn = document.getElementById("cartCheckoutBtn");
+      if (checkoutBtn) checkoutBtn.textContent = `📲 Order on WhatsApp (+${wa})`;
+
+      const floatWa = document.getElementById("floatingWaBtn");
+      if (floatWa) {
+        floatWa.href = `https://wa.me/${wa}?text=${encodeURIComponent("Assalam-o-Alaikum Saima's Multi-Store Hub, mujhe order karna hai.")}`;
+      }
+
+      const marquee = document.getElementById("marqueeTrack");
+      if (marquee) {
+        const text = siteSettings.marquee || DEFAULT_SETTINGS.marquee;
+        marquee.innerHTML = `<span>${text}</span><span>${text}</span>`;
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem("saimas_cart_v1", JSON.stringify(cart));
+      updateCartBadge();
+    }
+    function formatPKR(num) {
+      return "PKR " + Number(num || 0).toLocaleString("en-US");
+    }
+
+    function getStoreLabel(storeKey) {
+      return (DEFAULT_STORE_PAGES[storeKey] && DEFAULT_STORE_PAGES[storeKey].label) || "Saima's Kitchen";
+    }
+
+    function renderStorePageTabs() {
+      const wrap = document.getElementById("storePageTabs");
+      wrap.innerHTML = Object.values(DEFAULT_STORE_PAGES).map(pg => {
+        const count = pg.id === "deals"
+          ? products.length
+          : products.filter(p => (p.store || "kitchen") === pg.id).length;
+        return `
+          <button class="store-page-tab ${activeStorePage === pg.id ? "active" : ""}" onclick="switchStorePage('${pg.id}')">
+            <span>${pg.icon} ${pg.label}</span>
+            <span class="store-tab-count">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function switchStorePage(pageId) {
+      if (!DEFAULT_STORE_PAGES[pageId]) return;
+      activeStorePage = pageId;
+      activeCategory = "All";
+      slideIdx = 0;
+
+      const cfg = DEFAULT_STORE_PAGES[pageId];
+      document.getElementById("brandMainTitle").textContent = cfg.brandTitle;
+      document.getElementById("brandSubTitle").textContent = cfg.brandSub;
+      document.getElementById("flashBarTitle").textContent = cfg.flashTitle;
+      document.getElementById("catalogHeading").textContent = cfg.defaultHeading;
+
+      renderStorePageTabs();
+      renderCategories();
+      renderHeroSlider();
+      renderProducts();
+    }
+
+    function renderCategories() {
+      const sidebar = document.getElementById("desktopSidebar");
+      const pills = document.getElementById("mobilePills");
+      const cats = getCategoriesForStore(activeStorePage);
+
+      sidebar.innerHTML = cats.map(c => `
+        <div class="cat-item ${activeCategory === c.name ? "active" : ""}" onclick="filterByCategory('${c.name.replace(/'/g, "\\'")}')">
+          <span>${c.icon || "•"} ${c.name}</span>
+          <span>›</span>
+        </div>
+      `).join("");
+
+      pills.innerHTML = cats.map(c => `
+        <button class="pill-chip ${activeCategory === c.name ? "active" : ""}" onclick="filterByCategory('${c.name.replace(/'/g, "\\'")}')">
+          ${c.icon || "•"} ${c.name}
+        </button>
+      `).join("");
+    }
+
+    function filterByCategory(cat) {
+      activeCategory = cat;
+      const cfg = DEFAULT_STORE_PAGES[activeStorePage];
+      document.getElementById("catalogHeading").textContent =
+        cat === "All" ? cfg.defaultHeading : `${cfg.icon} ${cat}`;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderHeroSlider() {
+      const slider = document.getElementById("heroSlider");
+      const pageBanners = banners.filter(b => (b.store || "kitchen") === activeStorePage);
+      const list = pageBanners.length ? pageBanners : DEFAULT_BANNERS.filter(b => b.store === activeStorePage);
+      const finalBanners = list.length ? list : DEFAULT_BANNERS.slice(0, 1);
+      if (slideIdx >= finalBanners.length) slideIdx = 0;
+
+      slider.innerHTML =
+        finalBanners.map((b, i) => `
+          <div class="slide ${i === slideIdx ? "active" : ""}" style="background-image: url('${b.image || DEFAULT_BANNERS[0].image}');">
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+              <span class="slide-tag">${b.tag || "🔥 Saima's Multi-Store"}</span>
+              <h2>${b.title || "Saima's Store"}</h2>
+              <p>${b.desc || ""}</p>
+              <button class="cta-gold-btn" onclick="filterByCategory('${(b.targetCat || "All").replace(/'/g, "\\'")}')">${b.btnText || "Shop Now 🔥"}</button>
+            </div>
+          </div>
+        `).join("") +
+        `<div class="slider-dots" id="sliderDots">${
+          finalBanners.map((_, i) => `<div class="dot ${i === slideIdx ? "active" : ""}" onclick="goSlide(${i})"></div>`).join("")
+        }</div>`;
+    }
+
+    function goSlide(idx) {
+      const slides = document.querySelectorAll("#heroSlider .slide");
+      const dots = document.querySelectorAll("#sliderDots .dot");
+      if (!slides.length) return;
+      slideIdx = idx % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === slideIdx));
+      dots.forEach((d, i) => d.classList.toggle("active", i === slideIdx));
+    }
+
+    setInterval(() => {
+      const slides = document.querySelectorAll("#heroSlider .slide");
+      if (slides.length > 1) goSlide((slideIdx + 1) % slides.length);
+    }, 4500);
+
+    function renderFooterBanks() {
+      const wrap = document.getElementById("footerBanksList");
+      const list = banks.length ? banks : DEFAULT_BANKS;
+      wrap.innerHTML = list.map(b => `
+        <div class="bank-card-mini">💳 <strong>${b.title}</strong> — ${b.detail}</div>
+      `).join("");
+    }
+
+    function renderProducts() {
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const pStore = p.store || "kitchen";
+        let matchPage = true;
+        if (activeStorePage !== "deals") {
+          matchPage = pStore === activeStorePage;
+        }
+
+        let matchCat = true;
+        if (activeCategory !== "All") {
+          if (activeStorePage === "deals") {
+            if (activeCategory === "Saima's Kitchen") matchCat = pStore === "kitchen";
+            else if (activeCategory === "Mobile Accessories") matchCat = pStore === "mobile";
+            else if (activeCategory === "Online Mart") matchCat = pStore === "mart";
+            else if (activeCategory === "Flash Deals Under 1500") matchCat = Number(p.price) <= 1500;
+            else matchCat = p.category === activeCategory;
+          } else {
+            matchCat = p.category === activeCategory;
+          }
+        }
+
+        const matchText = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q);
+        return matchPage && matchCat && matchText;
+      });
+
+      document.getElementById("productTotalBadge").textContent = `Showing ${filtered.length} item(s)`;
+      const grid = document.getElementById("productGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:#c9b5b2; grid-column:1/-1; text-align:center; padding:30px;">Is category mein koi matching item nahi mila.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const discount = p.oldPrice && p.oldPrice > p.price
+          ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100)
+          : 0;
+        const mainImg = (p.images && p.images[0]) || "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80";
+        const storeBadge = activeStorePage === "deals" ? `${getStoreLabel(p.store || "kitchen")} • ` : "";
+        return `
+          <div class="product-card">
+            <div class="card-img-wrap" onclick="openDetailModal('${p.id}')">
+              ${discount ? `<span class="discount-badge">🔥 -${discount}%</span>` : ""}
+              <img src="${mainImg}" alt="${p.title}" loading="lazy" />
+              ${p.images && p.images.length > 1 ? `<span class="photo-count-badge">📷 ${p.images.length}</span>` : ""}
+            </div>
+            <div class="card-body">
+              <div class="card-cat">${storeBadge}${p.category}</div>
+              <div class="card-title" onclick="openDetailModal('${p.id}')">${p.title}</div>
+              <div class="card-desc-snippet">${p.desc}</div>
+              <div class="price-row">
+                <span class="price-now">${formatPKR(p.price)}</span>
+                ${p.oldPrice ? `<span class="price-old">${formatPKR(p.oldPrice)}</span>` : ""}
+              </div>
+              <div class="rating-stock">
+                <span>★ ${p.rating || "4.9"}</span>
+                <span style="color:#c9b5b2;">${p.sold || 40} orders</span>
+              </div>
+              <div class="stock-bar-bg">
+                <div class="stock-bar-fill" style="width:${p.stockPct || 70}%"></div>
+              </div>
+              <div class="card-actions">
+                <button class="btn-cart" onclick="addToCart('${p.id}')">+ Basket</button>
+                <button class="btn-buy-wa" onclick="buySingleWhatsApp('${p.id}')">Order Now</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(id) {
+      const prod = products.find(x => x.id === id);
+      if (!prod) return;
+      const existing = cart.find(x => x.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({
+        id: prod.id,
+        store: prod.store || "kitchen",
+        title: prod.title,
+        price: prod.price,
+        image: (prod.images && prod.images[0]) || "",
+        qty: 1
+      });
+      saveCart();
+      renderCartItems();
+      showToast(`🛒 "${prod.title}" basket mein add ho gaya!`);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(x => x.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+      saveCart();
+      renderCartItems();
+    }
+
+    function updateCartBadge() {
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+      document.getElementById("cartSubtitle").textContent = `${totalQty} item(s) selected`;
+    }
+
+    function renderCartItems() {
+      const list = document.getElementById("cartItemsList");
+      if (!cart.length) {
+        list.innerHTML = `<p style="color:#c9b5b2; text-align:center; padding:30px;">Aap ki shopping basket khali hai.</p>`;
+        document.getElementById("cartTotalPrice").textContent = formatPKR(0);
+        return;
+      }
+      let total = 0;
+      list.innerHTML = cart.map(item => {
+        total += item.price * item.qty;
+        return `
+          <div class="cart-row">
+            <img src="${item.image}" alt="${item.title}" />
+            <div style="flex:1;">
+              <div style="font-size:10px; color:#ffb74d; font-weight:700;">${getStoreLabel(item.store || "kitchen")}</div>
+              <div style="font-size:13px; font-weight:700;">${item.title}</div>
+              <div style="font-size:12px; color:#fcf6ba; font-weight:700;">${formatPKR(item.price)}</div>
+              <div style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+                <button class="btn-cart" style="padding:2px 8px;" onclick="changeQty('${item.id}', -1)">-</button>
+                <span style="font-size:12px; font-weight:700;">${item.qty}</span>
+                <button class="btn-cart" style="padding:2px 8px;" onclick="changeQty('${item.id}', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("cartTotalPrice").textContent = formatPKR(total);
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+      if (open) renderCartItems();
+    }
+
+    function buySingleWhatsApp(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const wa = getWhatsappNumber();
+      const storeName = getStoreLabel(p.store || "kitchen");
+      const msg = `Assalam-o-Alaikum ${encodeURIComponent(storeName)},%0AMujhe yeh order karna hai:%0A• *${encodeURIComponent(p.title)}* (${formatPKR(p.price)})`;
+      window.open(`https://wa.me/${wa}?text=${msg}`, "_blank");
+    }
+
+    function checkoutWhatsApp() {
+      if (!cart.length) return showToast("⚠️ Pehle basket mein koi item add karein.");
+      const wa = getWhatsappNumber();
+      const lines = cart.map(i => `• [${getStoreLabel(i.store || "kitchen")}] ${i.title} x${i.qty} = ${formatPKR(i.price * i.qty)}`);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = `Assalam-o-Alaikum Saima's Multi-Store Hub,%0AMera Order:%0A${encodeURIComponent(lines.join("\n"))}%0A*Total: ${encodeURIComponent(formatPKR(total))}*`;
+      window.open(`https://wa.me/${wa}?text=${msg}`, "_blank");
+    }
+
+    function openDetailModal(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const imgs = p.images && p.images.length ? p.images : ["https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"];
+      document.getElementById("detailModalContent").innerHTML = `
+        <div class="vault-header">
+          <div>
+            <div class="vault-badge">${getStoreLabel(p.store || "kitchen")} • ${p.category}</div>
+            <h3 class="gold-text" style="font-size:20px;">${p.title}</h3>
+          </div>
+          <button class="icon-pill-btn" onclick="closeDetailModal()">✕</button>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:14px;">
+          ${imgs.map(src => `<img src="${src}" alt="${p.title}" style="width:100%; height:170px; object-fit:cover; border-radius:10px; border:1px solid var(--gold-border);" />`).join("")}
+        </div>
+        <p style="font-size:14px; color:#e6d6d3; margin-bottom:14px; line-height:1.6;">${p.desc}</p>
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div style="font-size:20px; font-weight:800; color:#fcf6ba;">${formatPKR(p.price)}</div>
+          <div style="display:flex; gap:10px;">
+            <button class="btn-cart" style="padding:10px 16px;" onclick="addToCart('${p.id}'); closeDetailModal();">+ Add to Basket</button>
+            <button class="btn-buy-wa" style="padding:10px 18px;" onclick="buySingleWhatsApp('${p.id}')">Order on WhatsApp</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("detailModal").classList.add("open");
+    }
+    function closeDetailModal() {
+      document.getElementById("detailModal").classList.remove("open");
+    }
+
+    function openAdminGate() { document.getElementById("adminModal").classList.add("open"); }
+    function closeAdminModal() { document.getElementById("adminModal").classList.remove("open"); }
+    function unlockAdmin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === ADMIN_PIN) {
+        document.getElementById("adminLockView").style.display = "none";
+        document.getElementById("adminStudioView").style.display = "block";
+        updateAdminCategoryDropdown();
+        updateBannerTargetCategories();
+        loadSettingsIntoForm();
+        switchAdminTab("products");
+      } else {
+        showToast("❌ Ghalat PIN!");
+      }
+    }
+
+    function updateAdminCategoryDropdown(selectedCat = "") {
+      const storeVal = document.getElementById("newProdStore").value || "kitchen";
+      const catSelect = document.getElementById("newProdCat");
+      const cats = getCategoriesForStore(storeVal).filter(c => c.name !== "All");
+      catSelect.innerHTML = cats.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+      if (selectedCat && cats.some(c => c.name === selectedCat)) {
+        catSelect.value = selectedCat;
+      }
+    }
+
+    function updateBannerTargetCategories(selectedCat = "All") {
+      const storeVal = document.getElementById("bannerStoreInput").value || "kitchen";
+      const targetSelect = document.getElementById("bannerTargetCatInput");
+      const cats = getCategoriesForStore(storeVal);
+      targetSelect.innerHTML = cats.map(c => `<option value="${c.name}">${c.name}</option>`).join("");
+      if (selectedCat && cats.some(c => c.name === selectedCat)) {
+        targetSelect.value = selectedCat;
+      }
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById("panelProducts").style.display = tab === "products" ? "block" : "none";
+      document.getElementById("panelBanners").style.display = tab === "banners" ? "block" : "none";
+      document.getElementById("panelCategories").style.display = tab === "categories" ? "block" : "none";
+      document.getElementById("panelBanks").style.display = tab === "banks" ? "block" : "none";
+      document.getElementById("panelSettings").style.display = tab === "settings" ? "block" : "none";
+
+      document.getElementById("tabProductsBtn").classList.toggle("active", tab === "products");
+      document.getElementById("tabBannersBtn").classList.toggle("active", tab === "banners");
+      document.getElementById("tabCategoriesBtn").classList.toggle("active", tab === "categories");
+      document.getElementById("tabBanksBtn").classList.toggle("active", tab === "banks");
+      document.getElementById("tabSettingsBtn").classList.toggle("active", tab === "settings");
+
+      if (tab === "products") {
+        updateAdminCategoryDropdown();
+        renderAdminProducts();
+      }
+      if (tab === "banners") {
+        updateBannerTargetCategories();
+        renderAdminBanners();
+      }
+      if (tab === "categories") renderAdminCategories();
+      if (tab === "banks") renderAdminBanks();
+      if (tab === "settings") loadSettingsIntoForm();
+    }
+
+    function compressImageDataUrl(dataUrl, maxWidth = 800, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!dataUrl || typeof dataUrl !== "string" || !dataUrl.startsWith("data:image/")) {
+          resolve(dataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxWidth) {
+            h = Math.round((h * maxWidth) / w);
+            w = maxWidth;
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          try {
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          } catch (_) {
+            resolve(dataUrl);
+          }
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+    function handlePhotoFiles(files) {
+      Array.from(files || []).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = async e => {
+          const compressed = await compressImageDataUrl(e.target.result, 760, 0.72);
+          uploadedPhotos.push(compressed);
+          renderPhotoPreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function renderPhotoPreviews() {
+      const strip = document.getElementById("photoPreviewStrip");
+      strip.innerHTML = uploadedPhotos.map((src, idx) => `
+        <div class="preview-thumb ${idx === coverPhotoIndex ? "is-cover" : ""}">
+          <img src="${src}" alt="Preview" />
+          <button type="button" class="thumb-star" onclick="coverPhotoIndex=${idx}; renderPhotoPreviews();" title="Set Cover">★</button>
+          <button type="button" class="thumb-del" onclick="uploadedPhotos.splice(${idx},1); if(coverPhotoIndex>=uploadedPhotos.length) coverPhotoIndex=0; renderPhotoPreviews();" title="Remove">✕</button>
+        </div>
+      `).join("");
+    }
+
+    function startEditProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      editingProductId = p.id;
+      document.getElementById("prodFormHeading").textContent = "✏️ Edit Product / Dish";
+      document.getElementById("newProdStore").value = p.store || "kitchen";
+      updateAdminCategoryDropdown(p.category);
+      document.getElementById("newProdTitle").value = p.title;
+      document.getElementById("newProdPrice").value = p.price;
+      document.getElementById("newProdOldPrice").value = p.oldPrice || "";
+      document.getElementById("newProdDesc").value = p.desc || "";
+      uploadedPhotos = Array.isArray(p.images) ? [...p.images] : [];
+      coverPhotoIndex = 0;
+      renderPhotoPreviews();
+      document.getElementById("cancelProdEditBtn").style.display = "inline-flex";
+    }
+
+    function cancelProductEdit() {
+      editingProductId = null;
+      document.getElementById("prodFormHeading").textContent = "➕ Add New Product / Dish";
+      document.getElementById("newProdTitle").value = "";
+      document.getElementById("newProdPrice").value = "";
+      document.getElementById("newProdOldPrice").value = "";
+      document.getElementById("newProdDesc").value = "";
+      const fileEl = document.getElementById("multiPhotoInput");
+      if (fileEl) fileEl.value = "";
+      uploadedPhotos = [];
+      coverPhotoIndex = 0;
+      renderPhotoPreviews();
+      document.getElementById("cancelProdEditBtn").style.display = "none";
+    }
+
+    function saveProductForm() {
+      const store = document.getElementById("newProdStore").value || "kitchen";
+      const title = document.getElementById("newProdTitle").value.trim();
+      const category = document.getElementById("newProdCat").value;
+      const price = Number(document.getElementById("newProdPrice").value);
+      const oldPrice = Number(document.getElementById("newProdOldPrice").value) || 0;
+      const desc = document.getElementById("newProdDesc").value.trim() || "Premium quality item from Saima's Multi-Store Hub.";
+
+      if (!title || !price) return showToast("⚠️ Baraye meharbani Title aur Price likhein.");
+
+      let imgs = [...uploadedPhotos];
+      if (imgs.length && coverPhotoIndex > 0) {
+        const [cover] = imgs.splice(coverPhotoIndex, 1);
+        imgs.unshift(cover);
+      }
+      if (!imgs.length) {
+        imgs = ["https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"];
+      }
+
+      if (editingProductId) {
+        const idx = products.findIndex(x => x.id === editingProductId);
+        if (idx !== -1) {
+          products[idx] = { ...products[idx], store, title, category, price, oldPrice, desc, images: imgs };
+          saveAllStorage();
+          showToast("✅ Item update ho kar save ho gaya!");
+        }
+      } else {
+        products.unshift({
+          id: "sf_" + Date.now(),
+          store,
+          title,
+          category,
+          price,
+          oldPrice,
+          rating: "5.0",
+          sold: 1,
+          stockPct: 90,
+          desc,
+          images: imgs
+        });
+        saveAllStorage();
+        showToast("✅ Naya item save ho gaya!");
+      }
+
+      cancelProductEdit();
+      renderStorePageTabs();
+      renderProducts();
+      renderAdminProducts();
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveAllStorage();
+      if (editingProductId === id) cancelProductEdit();
+      renderStorePageTabs();
+      renderProducts();
+      renderAdminProducts();
+      showToast("🗑️ Item delete ho gaya.");
+    }
+
+    function resetDemoProducts() {
+      products = [...DEFAULT_PRODUCTS];
+      saveAllStorage();
+      cancelProductEdit();
+      renderStorePageTabs();
+      renderProducts();
+      renderAdminProducts();
+      showToast("↺ Default items restore ho gaye.");
+    }
+
+    function renderAdminProducts() {
+      const filterStore = (document.getElementById("adminFilterStore") && document.getElementById("adminFilterStore").value) || "all";
+      const list = filterStore === "all" ? products : products.filter(p => (p.store || "kitchen") === filterStore);
+      const wrap = document.getElementById("adminProductList");
+      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">Saved Items (${list.length})</h4>` +
+        list.map(p => {
+          const thumb = (p.images && p.images[0]) || "";
+          return `
+            <div class="admin-item-row">
+              <div style="display:flex; align-items:center; gap:10px;">
+                ${thumb ? `<img src="${thumb}" alt="${p.title}" class="admin-thumb-sm" />` : ""}
+                <div>
+                  <strong>${p.title}</strong> <span style="color:#ffb74d;">[${getStoreLabel(p.store || "kitchen")} • ${p.category}]</span><br/>
+                  <span style="color:#fcf6ba; font-weight:700;">${formatPKR(p.price)}</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button class="btn-edit-sm" onclick="startEditProduct('${p.id}')">✏️ Edit</button>
+                <button class="btn-del-sm" onclick="deleteProduct('${p.id}')">Delete</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+    }
+
+    /* BANNERS CRUD */
+    function renderBannerPreview(src) {
+      const box = document.getElementById("bannerPreviewBox");
+      if (!box) return;
+      if (!src) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px; padding:8px; border-radius:10px; border:1px solid rgba(252,246,186,0.35); background:rgba(0,0,0,0.35);">
+          <img src="${src}" alt="Banner Preview" style="width:96px; height:54px; object-fit:cover; border-radius:7px;" />
+          <span style="font-size:12px; color:#fcf6ba; font-weight:700;">Selected Banner Preview</span>
+        </div>
+      `;
+    }
+
+    function handleBannerFile(files) {
+      const file = files && files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async e => {
+        uploadedBannerDataUrl = await compressImageDataUrl(e.target.result, 1100, 0.75);
+        renderBannerPreview(uploadedBannerDataUrl);
+        showToast("🖼️ Banner image upload ho gayi!");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function startEditBanner(id) {
+      const b = banners.find(x => x.id === id);
+      if (!b) return;
+      editingBannerId = b.id;
+      uploadedBannerDataUrl = "";
+      document.getElementById("bannerFormHeading").textContent = "✏️ Edit Hero Banner";
+      document.getElementById("bannerStoreInput").value = b.store || "kitchen";
+      updateBannerTargetCategories(b.targetCat || "All");
+      document.getElementById("bannerTagInput").value = b.tag || "";
+      document.getElementById("bannerTitleInput").value = b.title || "";
+      document.getElementById("bannerDescInput").value = b.desc || "";
+      document.getElementById("bannerBtnTextInput").value = b.btnText || "";
+      renderBannerPreview(b.image || "");
+      document.getElementById("cancelBannerEditBtn").style.display = "inline-flex";
+    }
+
+    function cancelBannerEdit() {
+      editingBannerId = null;
+      uploadedBannerDataUrl = "";
+      document.getElementById("bannerFormHeading").textContent = "➕ Add / Edit Hero Banner";
+      document.getElementById("bannerTagInput").value = "";
+      document.getElementById("bannerTitleInput").value = "";
+      document.getElementById("bannerDescInput").value = "";
+      document.getElementById("bannerBtnTextInput").value = "";
+      updateBannerTargetCategories("All");
+      document.getElementById("bannerFileInput").value = "";
+      renderBannerPreview("");
+      document.getElementById("cancelBannerEditBtn").style.display = "none";
+    }
+
+    function saveBannerForm() {
+      const store = document.getElementById("bannerStoreInput").value || "kitchen";
+      const tag = document.getElementById("bannerTagInput").value.trim() || "🔥 Fresh • Hygienic • Original";
+      const title = document.getElementById("bannerTitleInput").value.trim();
+      const desc = document.getElementById("bannerDescInput").value.trim();
+      const btnText = document.getElementById("bannerBtnTextInput").value.trim() || "Order Now 🔥";
+      const targetCat = document.getElementById("bannerTargetCatInput").value || "All";
+
+      if (!title) return showToast("⚠️ Baraye meharbani Banner Heading likhein.");
+
+      let image = DEFAULT_BANNERS[0].image;
+      if (uploadedBannerDataUrl) image = uploadedBannerDataUrl;
+      else if (editingBannerId) {
+        const existing = banners.find(x => x.id === editingBannerId);
+        if (existing && existing.image) image = existing.image;
+      }
+
+      if (editingBannerId) {
+        const idx = banners.findIndex(x => x.id === editingBannerId);
+        if (idx !== -1) {
+          banners[idx] = { ...banners[idx], store, tag, title, desc, btnText, targetCat, image };
+          saveAllStorage();
+          showToast("✅ Banner update ho kar save ho gaya!");
+        }
+      } else {
+        banners.push({ id: "sbn_" + Date.now(), store, tag, title, desc, btnText, targetCat, image });
+        saveAllStorage();
+        showToast("✅ Naya banner save ho gaya!");
+      }
+
+      cancelBannerEdit();
+      renderHeroSlider();
+      renderAdminBanners();
+    }
+
+    function deleteBanner(id) {
+      if (banners.length <= 1) return showToast("⚠️ Kam az kam aik banner rakhna zaroori hai.");
+      banners = banners.filter(b => b.id !== id);
+      saveAllStorage();
+      if (editingBannerId === id) cancelBannerEdit();
+      renderHeroSlider();
+      renderAdminBanners();
+      showToast("🗑️ Banner delete ho gaya.");
+    }
+
+    function resetDemoBanners() {
+      banners = [...DEFAULT_BANNERS];
+      saveAllStorage();
+      cancelBannerEdit();
+      renderHeroSlider();
+      renderAdminBanners();
+      showToast("↺ Default banners restore ho gaye.");
+    }
+
+    function renderAdminBanners() {
+      const filterStore = (document.getElementById("adminFilterBannerStore") && document.getElementById("adminFilterBannerStore").value) || "all";
+      const list = filterStore === "all" ? banners : banners.filter(b => (b.store || "kitchen") === filterStore);
+      const wrap = document.getElementById("adminBannerList");
+      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">Active Hero Banners (${list.length})</h4>` +
+        list.map(b => `
+          <div class="admin-item-row">
+            <div style="display:flex; align-items:center; gap:10px;">
+              ${b.image ? `<img src="${b.image}" alt="${b.title}" class="admin-thumb-sm" />` : ""}
+              <div>
+                <strong>${b.title}</strong> <span style="color:#ffb74d;">[${getStoreLabel(b.store || "kitchen")} • ${b.targetCat || "All"}]</span><br/>
+                <span style="font-size:11.5px; color:#c9b5b2;">${b.tag || ""}</span>
+              </div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-edit-sm" onclick="startEditBanner('${b.id}')">✏️ Edit</button>
+              <button class="btn-del-sm" onclick="deleteBanner('${b.id}')">Delete</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    /* CATEGORIES CRUD */
+    function renderAdminCategories() {
+      const storeKey = document.getElementById("catStoreInput").value || "kitchen";
+      const cats = getCategoriesForStore(storeKey).filter(c => c.name !== "All");
+      const wrap = document.getElementById("adminCategoryList");
+      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">${getStoreLabel(storeKey)} Categories (${cats.length})</h4>` +
+        cats.map(c => `
+          <div class="admin-item-row">
+            <div><strong>${c.icon || "•"} ${c.name}</strong></div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-edit-sm" onclick="startEditCategory('${storeKey}', '${c.name.replace(/'/g, "\\'")}')">✏️ Edit</button>
+              <button class="btn-del-sm" onclick="deleteCategory('${storeKey}', '${c.name.replace(/'/g, "\\'")}')">Delete</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    function startEditCategory(storeKey, name) {
+      const cats = getCategoriesForStore(storeKey);
+      const found = cats.find(c => c.name === name);
+      if (!found) return;
+      editingCategoryOldName = found.name;
+      document.getElementById("catFormHeading").textContent = "✏️ Edit Category";
+      document.getElementById("catStoreInput").value = storeKey;
+      document.getElementById("catIconInput").value = found.icon || "🔥";
+      document.getElementById("catNameInput").value = found.name;
+      document.getElementById("cancelCatEditBtn").style.display = "inline-flex";
+    }
+
+    function cancelCategoryEdit() {
+      editingCategoryOldName = null;
+      document.getElementById("catFormHeading").textContent = "➕ Add / Edit Category";
+      document.getElementById("catIconInput").value = "";
+      document.getElementById("catNameInput").value = "";
+      document.getElementById("cancelCatEditBtn").style.display = "none";
+    }
+
+    function saveCategoryForm() {
+      const storeKey = document.getElementById("catStoreInput").value || "kitchen";
+      const icon = (document.getElementById("catIconInput").value || "🔥").trim();
+      const name = document.getElementById("catNameInput").value.trim();
+      if (!name) return showToast("⚠️ Baraye meharbani Category Name likhein.");
+      if (name.toLowerCase() === "all") return showToast("⚠️ 'All' category pehle se maujood hai.");
+
+      const current = getCategoriesForStore(storeKey).filter(c => c.name !== "All");
+      if (editingCategoryOldName) {
+        const idx = current.findIndex(c => c.name === editingCategoryOldName);
+        if (idx !== -1) {
+          const oldName = current[idx].name;
+          current[idx] = { name, icon };
+          products.forEach(p => {
+            if ((p.store || "kitchen") === storeKey && p.category === oldName) {
+              p.category = name;
+            }
+          });
+        }
+      } else {
+        if (current.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+          return showToast("⚠️ Yeh category is page par pehle se maujood hai.");
+        }
+        current.push({ name, icon });
+      }
+
+      const allCat = getCategoriesForStore(storeKey).find(c => c.name === "All") || { name: "All", icon: "🔥" };
+      storeCategories[storeKey] = [allCat, ...current];
+      saveAllStorage();
+      cancelCategoryEdit();
+      if (activeStorePage === storeKey) renderCategories();
+      renderAdminCategories();
+      renderProducts();
+      showToast("✅ Category save ho gayi!");
+    }
+
+    function deleteCategory(storeKey, name) {
+      const current = getCategoriesForStore(storeKey).filter(c => c.name !== "All" && c.name !== name);
+      const allCat = getCategoriesForStore(storeKey).find(c => c.name === "All") || { name: "All", icon: "🔥" };
+      storeCategories[storeKey] = [allCat, ...current];
+      if (activeStorePage === storeKey && activeCategory === name) activeCategory = "All";
+      saveAllStorage();
+      if (editingCategoryOldName === name) cancelCategoryEdit();
+      if (activeStorePage === storeKey) renderCategories();
+      renderAdminCategories();
+      renderProducts();
+      showToast("🗑️ Category delete ho gayi.");
+    }
+
+    function resetCategoriesForCurrentStore() {
+      const storeKey = document.getElementById("catStoreInput").value || "kitchen";
+      storeCategories[storeKey] = (DEFAULT_STORE_PAGES[storeKey] && DEFAULT_STORE_PAGES[storeKey].categories.map(c => ({ ...c }))) || [{ name: "All", icon: "🔥" }];
+      if (activeStorePage === storeKey) activeCategory = "All";
+      saveAllStorage();
+      cancelCategoryEdit();
+      if (activeStorePage === storeKey) renderCategories();
+      renderAdminCategories();
+      renderProducts();
+      showToast("↺ Page categories reset ho gayin.");
+    }
+
+    /* BANKS CRUD */
+    function startEditBank(id) {
+      const b = banks.find(x => x.id === id);
+      if (!b) return;
+      editingBankId = b.id;
+      document.getElementById("bankFormHeading").textContent = "✏️ Edit Payment Channel";
+      document.getElementById("bankTitleInput").value = b.title;
+      document.getElementById("bankDetailInput").value = b.detail;
+      document.getElementById("cancelBankEditBtn").style.display = "inline-flex";
+    }
+
+    function cancelBankEdit() {
+      editingBankId = null;
+      document.getElementById("bankFormHeading").textContent = "➕ Add / Edit Payment Channel";
+      document.getElementById("bankTitleInput").value = "";
+      document.getElementById("bankDetailInput").value = "";
+      document.getElementById("cancelBankEditBtn").style.display = "none";
+    }
+
+    function saveBankForm() {
+      const title = document.getElementById("bankTitleInput").value.trim();
+      const detail = document.getElementById("bankDetailInput").value.trim();
+      if (!title || !detail) return showToast("⚠️ Baraye meharbani Title aur Detail likhein.");
+
+      if (editingBankId) {
+        const idx = banks.findIndex(x => x.id === editingBankId);
+        if (idx !== -1) {
+          banks[idx] = { ...banks[idx], title, detail };
+          saveAllStorage();
+          showToast("✅ Payment detail update ho kar save ho gayi!");
+        }
+      } else {
+        banks.push({ id: "sb_" + Date.now(), title, detail });
+        saveAllStorage();
+        showToast("✅ Nayi payment detail save ho gayi!");
+      }
+
+      cancelBankEdit();
+      renderFooterBanks();
+      renderAdminBanks();
+    }
+
+    function deleteBank(id) {
+      banks = banks.filter(b => b.id !== id);
+      saveAllStorage();
+      if (editingBankId === id) cancelBankEdit();
+      renderFooterBanks();
+      renderAdminBanks();
+      showToast("🗑️ Payment detail delete ho gayi.");
+    }
+
+    function renderAdminBanks() {
+      const wrap = document.getElementById("adminBankList");
+      wrap.innerHTML = `<h4 style="color:#fcf6ba; margin-bottom:10px; font-size:14px;">Saved Payment Channels (${banks.length})</h4>` +
+        banks.map(b => `
+          <div class="admin-item-row">
+            <div><strong>${b.title}</strong> — <span style="color:#e6d6d3;">${b.detail}</span></div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-edit-sm" onclick="startEditBank('${b.id}')">✏️ Edit</button>
+              <button class="btn-del-sm" onclick="deleteBank('${b.id}')">Delete</button>
+            </div>
+          </div>
+        `).join("");
+    }
+
+    /* SITE SETTINGS */
+    function loadSettingsIntoForm() {
+      document.getElementById("setBrandLogoInput").value = siteSettings.brandLogo || "S";
+      document.getElementById("setWhatsappInput").value = siteSettings.whatsapp || DEFAULT_WHATSAPP_NUMBER;
+      document.getElementById("setMarqueeInput").value = siteSettings.marquee || DEFAULT_SETTINGS.marquee;
+      document.getElementById("setCopyrightInput").value = siteSettings.copyright || DEFAULT_SETTINGS.copyright;
+    }
+
+    function saveSiteSettings() {
+      const brandLogo = (document.getElementById("setBrandLogoInput").value || "S").trim() || "S";
+      const whatsapp = (document.getElementById("setWhatsappInput").value || DEFAULT_WHATSAPP_NUMBER).replace(/\D/g, "") || DEFAULT_WHATSAPP_NUMBER;
+      const marquee = (document.getElementById("setMarqueeInput").value || DEFAULT_SETTINGS.marquee).trim();
+      const copyright = (document.getElementById("setCopyrightInput").value || DEFAULT_SETTINGS.copyright).trim();
+
+      siteSettings = { brandLogo, whatsapp, marquee, copyright };
+      saveAllStorage();
+      applySiteSettingsToUI();
+      showToast("✅ Brand & Site settings save ho gayin!");
+    }
+
+    function resetSiteSettings() {
+      siteSettings = { ...DEFAULT_SETTINGS };
+      saveAllStorage();
+      loadSettingsIntoForm();
+      applySiteSettingsToUI();
+      showToast("↺ Default site settings restore ho gayin.");
+    }
+
+    function startCountdown() {
+      let totalSec = 4 * 3600 + 35 * 60 + 20;
+      setInterval(() => {
+        if (totalSec <= 0) totalSec = 86400;
+        totalSec--;
+        document.getElementById("cdHours").textContent = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(totalSec % 60).padStart(2, "0");
+      }, 1000);
+    }
+
+    function openSpinModal() { document.getElementById("spinModal").classList.add("open"); }
+    function closeSpinModal() { document.getElementById("spinModal").classList.remove("open"); }
+    function runLuckySpin() {
+      const prizes = [
+        "🔥 Free Raita & Salad on Chicken Biryani / Qorma Order!",
+        "📱 Free Screen Glass on Mobile Accessories!",
+        "🛍️ Flat PKR 200 Off on Online Mart Order!",
+        "🔥 Free Delivery on Any Multi-Store Combo!"
+      ];
+      document.getElementById("spinResultBox").textContent = prizes[Math.floor(Math.random() * prizes.length)];
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("liveToast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    // =========================================================================
+    // FIREBASE FIRESTORE REAL-TIME CLOUD SYNC (All Visitors See Live Updates)
+    // Apne Firebase Console -> Project Settings -> Web App se config yahan paste karein
+    // =========================================================================
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyBtEzsuxum7EuGnIFGqyF28sYK5jHJv6Dk",
+      authDomain: "saima-kitchen-9e276.firebaseapp.com",
+      projectId: "saima-kitchen-9e276",
+      storageBucket: "saima-kitchen-9e276.firebasestorage.app",
+      messagingSenderId: "960450805677",
+      appId: "1:960450805677:web:aabd5f9256020cb53beb24",
+      measurementId: "G-XLSKQ52JS3"
+    };
+
+    const FIRESTORE_DOC_PATH = ["saimaKitchenGoldHub", "mainStorefrontState"];
+    let dbRef = null;
+    let isApplyingRemoteSnapshot = false;
+
+    function isFirebaseConfigured() {
+      return Boolean(
+        FIREBASE_CONFIG &&
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.startsWith("PASTE_") &&
+        FIREBASE_CONFIG.projectId &&
+        !FIREBASE_CONFIG.projectId.startsWith("PASTE_")
+      );
+    }
+
+    function applyStateSnapshot(data) {
+      if (!data || typeof data !== "object") return;
+      isApplyingRemoteSnapshot = true;
+      try {
+        if (Array.isArray(data.products)) {
+          products = data.products;
+          localStorage.setItem("saimas_products_v3", JSON.stringify(products));
+        }
+        if (Array.isArray(data.banners)) {
+          banners = data.banners;
+          localStorage.setItem("saimas_banners_v3", JSON.stringify(banners));
+        }
+        if (Array.isArray(data.banks)) {
+          banks = data.banks;
+          localStorage.setItem("saimas_banks_v1", JSON.stringify(banks));
+        }
+        if (data.storeCategories && typeof data.storeCategories === "object") {
+          storeCategories = data.storeCategories;
+          localStorage.setItem("saimas_categories_v1", JSON.stringify(storeCategories));
+        }
+        if (data.siteSettings && typeof data.siteSettings === "object") {
+          siteSettings = { ...DEFAULT_SETTINGS, ...data.siteSettings };
+          localStorage.setItem("saimas_settings_v1", JSON.stringify(siteSettings));
+        }
+
+        applySiteSettingsToUI();
+        renderStorePageTabs();
+        renderCategories();
+        renderHeroSlider();
+        renderFooterBanks();
+        renderProducts();
+        if (document.getElementById("adminStudioView") && document.getElementById("adminStudioView").style.display === "block") {
+          renderAdminProducts();
+          renderAdminBanners();
+          renderAdminCategories();
+          renderAdminBanks();
+          loadSettingsIntoForm();
+        }
+      } finally {
+        isApplyingRemoteSnapshot = false;
+      }
+    }
+
+    async function pushStateToFirestore() {
+      if (!dbRef || isApplyingRemoteSnapshot) return;
+      try {
+        const { doc, setDoc, serverTimestamp } = window.__firestoreApi;
+        const ref = doc(dbRef, FIRESTORE_DOC_PATH[0], FIRESTORE_DOC_PATH[1]);
+        await setDoc(ref, {
+          products,
+          banners,
+          banks,
+          storeCategories,
+          siteSettings,
+          updatedAt: serverTimestamp()
+        }, { merge: false });
+      } catch (err) {
+        console.error("Firestore sync error:", err);
+        showToast("⚠️ Cloud sync mein masla aaya — image size kam rakhein ya Firebase rules check karein.");
+      }
+    }
+
+    const _origSaveAllStorage = saveAllStorage;
+    saveAllStorage = function () {
+      _origSaveAllStorage();
+      pushStateToFirestore();
+    };
+
+    async function initRealtimeFirestore() {
+      if (!isFirebaseConfigured()) return;
+      try {
+        const [{ initializeApp }, { getFirestore, doc, setDoc, onSnapshot, serverTimestamp }] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")
+        ]);
+        const app = initializeApp(FIREBASE_CONFIG);
+        const db = getFirestore(app);
+        dbRef = db;
+        window.__firestoreApi = { doc, setDoc, serverTimestamp };
+
+        const docRef = doc(db, FIRESTORE_DOC_PATH[0], FIRESTORE_DOC_PATH[1]);
+        onSnapshot(docRef, async (snap) => {
+          if (snap.exists()) {
+            applyStateSnapshot(snap.data());
+          } else {
+            await setDoc(docRef, {
+              products,
+              banners,
+              banks,
+              storeCategories,
+              siteSettings,
               updatedAt: serverTimestamp()
             });
           }
