@@ -2168,9 +2168,9 @@
       }
     }
 
-    let products = storedProducts;
+    let products = filterOutDeleted(storedProducts, deletedProductIds);
     let banks = JSON.parse(localStorage.getItem("saimas_banks_v1") || "null") || [...DEFAULT_BANKS];
-    let banners = JSON.parse(localStorage.getItem("saimas_banners_v3") || "null") || [...DEFAULT_BANNERS];
+    let banners = filterOutDeleted(JSON.parse(localStorage.getItem("saimas_banners_v3") || "null") || [...DEFAULT_BANNERS], deletedBannerIds);
     let storeCategories = JSON.parse(localStorage.getItem("saimas_categories_v1") || "null") || cloneDefaultCategories();
     let siteSettings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem("saimas_settings_v1") || "{}")) };
     let cart = JSON.parse(localStorage.getItem("saimas_cart_v1") || "[]");
@@ -2762,6 +2762,9 @@
         showToast("✅ Naya item save ho gaya!");
       }
 
+      const activeIds = new Set(products.map(p => p.id));
+      deletedProductIds = deletedProductIds.filter(did => !activeIds.has(did));
+      saveDeletedTombstones();
       cancelProductEdit();
       renderStorePageTabs();
       renderProducts();
@@ -2769,7 +2772,11 @@
     }
 
     function deleteProduct(id) {
+      if (!deletedProductIds.includes(id)) deletedProductIds.push(id);
+      saveDeletedTombstones();
       products = products.filter(p => p.id !== id);
+      cart = cart.filter(item => item.id !== id);
+      saveCart();
       saveAllStorage();
       if (editingProductId === id) cancelProductEdit();
       renderStorePageTabs();
@@ -2779,6 +2786,8 @@
     }
 
     function resetDemoProducts() {
+      deletedProductIds = [];
+      saveDeletedTombstones();
       products = [...DEFAULT_PRODUCTS];
       saveAllStorage();
       cancelProductEdit();
@@ -2907,7 +2916,8 @@
     }
 
     function deleteBanner(id) {
-      if (banners.length <= 1) return showToast("⚠️ Kam az kam aik banner rakhna zaroori hai.");
+      if (!deletedBannerIds.includes(id)) deletedBannerIds.push(id);
+      saveDeletedTombstones();
       banners = banners.filter(b => b.id !== id);
       saveAllStorage();
       if (editingBannerId === id) cancelBannerEdit();
@@ -2917,6 +2927,8 @@
     }
 
     function resetDemoBanners() {
+      deletedBannerIds = [];
+      saveDeletedTombstones();
       banners = [...DEFAULT_BANNERS];
       saveAllStorage();
       cancelBannerEdit();
@@ -3198,14 +3210,16 @@
 
     function applyStateSnapshot(data) {
       if (!data || typeof data !== "object") return;
+      // Agar abhi 3 seconds ke andar koi local delete/update hua hai to stale snapshot se turant overwrite na karein
+      if (Date.now() - lastLocalMutationAt < 3000) return;
       isApplyingRemoteSnapshot = true;
       try {
         if (Array.isArray(data.products)) {
-          products = data.products;
+          products = filterOutDeleted(data.products, deletedProductIds);
           localStorage.setItem("saimas_products_v3", JSON.stringify(products));
         }
         if (Array.isArray(data.banners)) {
-          banners = data.banners;
+          banners = filterOutDeleted(data.banners, deletedBannerIds);
           localStorage.setItem("saimas_banners_v3", JSON.stringify(banners));
         }
         if (Array.isArray(data.banks)) {
@@ -3254,12 +3268,33 @@
         }, { merge: false });
       } catch (err) {
         console.error("Firestore sync error:", err);
-        showToast("⚠️ Cloud sync mein masla aaya — image size kam rakhein ya Firebase rules check karein.");
+        const reason = err && (err.code || err.message) ? ` (${err.code || err.message})` : "";
+        showToast("⚠️ Cloud sync fail" + reason + " — Firebase rules ya image size check karein.");
       }
+    }
+
+    let lastLocalMutationAt = 0;
+    let deletedProductIds = JSON.parse(localStorage.getItem("saimas_deleted_prods_v1") || "[]");
+    let deletedBannerIds = JSON.parse(localStorage.getItem("saimas_deleted_banners_v1") || "[]");
+
+    function markLocalMutation() {
+      lastLocalMutationAt = Date.now();
+    }
+
+    function saveDeletedTombstones() {
+      localStorage.setItem("saimas_deleted_prods_v1", JSON.stringify(deletedProductIds));
+      localStorage.setItem("saimas_deleted_banners_v1", JSON.stringify(deletedBannerIds));
+    }
+
+    function filterOutDeleted(list, deletedArr) {
+      if (!Array.isArray(list)) return [];
+      const blocked = new Set(deletedArr || []);
+      return list.filter(item => item && !blocked.has(item.id));
     }
 
     const _origSaveAllStorage = saveAllStorage;
     saveAllStorage = function () {
+      markLocalMutation();
       _origSaveAllStorage();
       pushStateToFirestore();
     };
